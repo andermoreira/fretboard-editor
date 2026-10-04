@@ -64,7 +64,7 @@ button{color:inherit}
 .brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--color-border);border-radius:50%;color:var(--color-selection);font:700 14px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.08em}
 h1{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);font-weight:680;letter-spacing:-.035em}
 .masthead p{margin:3px 0 0;color:var(--color-text-muted);font-size:.86rem}
-.edition{color:var(--color-text-muted);font:600 .72rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;text-align:right}
+.edition{color:var(--color-text-muted);font:600 .72rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.04em;text-align:right}
 .command-bar,.panel{background:var(--color-panel-bg);border:1px solid var(--color-border);border-radius:var(--radius-md)}
 .command-bar{display:flex;align-items:start;flex-wrap:wrap;gap:var(--space-md);padding:12px;margin-bottom:var(--space-lg);overflow:visible}
 .field{display:grid;gap:5px;min-width:0}
@@ -90,7 +90,7 @@ h1{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);font-weight:680;letter-spacing:-
 .button.danger{color:var(--color-destructive)}
 .command-spacer{flex:1}
 .button-cluster{display:flex;gap:var(--space-sm)}
-.history-cluster,.transpose-cluster,.clear-button,.actions-cluster{margin-top:22px}.actions-cluster{margin-left:auto;align-items:center}.cluster-divider{width:1px;align-self:stretch;min-height:var(--control-min);background:var(--color-border);margin:0 2px}.export-menu{position:relative}.export-popover{position:absolute;right:0;top:calc(100% + 4px);z-index:12;min-width:168px;padding:var(--space-sm);display:grid;gap:var(--space-sm);background:var(--color-panel-bg);border:1px solid var(--color-border);border-radius:var(--radius-sm);box-shadow:0 8px 20px var(--color-shadow)}.export-popover[hidden]{display:none!important}.export-menu-item:nth-child(3){border-top:1px solid var(--color-border);margin-top:2px;padding-top:var(--space-sm)}.export-menu-item{width:100%;justify-content:flex-start}
+.history-cluster,.transpose-cluster,.clear-button,.actions-cluster{margin-top:22px}.clear-button{color:var(--color-text-muted)}.clear-button:hover:not(:disabled),.clear-button:focus-visible:not(:disabled){color:var(--color-destructive);border-color:var(--color-destructive)}.actions-cluster{margin-left:auto;align-items:center}.cluster-divider{width:1px;align-self:stretch;min-height:var(--control-min);background:var(--color-border);margin:0 2px}.export-menu{position:relative}.export-popover{position:absolute;right:0;top:calc(100% + 4px);z-index:12;min-width:168px;padding:var(--space-sm);display:grid;gap:var(--space-sm);background:var(--color-panel-bg);border:1px solid var(--color-border);border-radius:var(--radius-sm);box-shadow:0 8px 20px var(--color-shadow)}.export-popover[hidden]{display:none!important}.export-menu-item:nth-child(3){border-top:1px solid var(--color-border);margin-top:2px;padding-top:var(--space-sm)}.export-menu-item{width:100%;justify-content:flex-start}
 .position-control{display:grid;grid-template-columns:var(--control-min) minmax(0,1fr) var(--control-min);gap:var(--space-sm)}
 .error{margin:4px 0 0;color:var(--color-error);font-size:.76rem}.error:empty{display:none}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--space-lg);align-items:start}
@@ -130,7 +130,7 @@ h1{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);font-weight:680;letter-spacing:-
 .style-group .tool-bar-button[aria-pressed="true"]{border-color:var(--color-selection);color:var(--color-text-primary);box-shadow:inset 0 0 0 1px var(--color-selection)}
 
 .connection-list{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-sm)}
-.inspector details{border-top:1px solid var(--color-border)}.inspector details summary{min-height:44px;cursor:pointer}
+.inspector details{border-top:1px solid var(--color-border);padding-top:var(--space-sm)}.inspector details summary{min-height:44px;cursor:pointer}
 .connection-item{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.78rem}
 .connection-remove{min-height:var(--control-min);padding:6px var(--space-md);font-size:var(--text-label)}
 .inspector [hidden]{display:none!important}
@@ -205,15 +205,15 @@ h1{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);font-weight:680;letter-spacing:-
       <input class="control" id="diagram-title" type="text" maxlength="48" placeholder="FRETBOARD / 06 STRING" autocomplete="off">
     </div>
     <div class="command-spacer"></div>
-    <div class="button-cluster actions-cluster" aria-label="Histórico e exportação">
+    <div class="button-cluster actions-cluster" aria-label="Histórico e diagrama">
       <button class="button icon" id="undo-button" type="button" aria-label="Desfazer" title="Desfazer (Ctrl ou ⌘ + Z)" disabled>↶</button>
       <button class="button icon" id="redo-button" type="button" aria-label="Refazer" title="Refazer (Ctrl ou ⌘ + Shift + Z)" disabled>↷</button>
       <div class="cluster-divider" aria-hidden="true"></div>
       <div class="export-menu">
-        <button class="button" id="export-menu-toggle" type="button" aria-expanded="false" aria-haspopup="menu">Exportar <span aria-hidden="true">▾</span></button>
+        <button class="button" id="export-menu-toggle" type="button" aria-expanded="false" aria-haspopup="menu">Diagrama <span aria-hidden="true">▾</span></button>
         <div class="export-popover" id="export-popover" role="menu" hidden>
-          <button class="button export-menu-item" id="export-json" type="button" role="menuitem">Baixar JSON</button>
           <button class="button export-menu-item" id="import-json" type="button" role="menuitem">Importar JSON</button>
+          <button class="button export-menu-item" id="export-json" type="button" role="menuitem">Baixar JSON</button>
           <button class="button export-menu-item" id="export-svg" type="button" role="menuitem">Baixar SVG</button>
           <button class="button export-menu-item" id="export-png" type="button" role="menuitem">Baixar PNG</button>
         </div>
@@ -224,7 +224,7 @@ h1{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);font-weight:680;letter-spacing:-
       <button class="button" id="transpose-down" type="button" aria-label="Transpor forma uma casa em direção ao nut" disabled>−1 casa</button>
       <button class="button" id="transpose-up" type="button" aria-label="Transpor forma uma casa em direção ao corpo" disabled>+1 casa</button>
     </div>
-    <button class="button danger clear-button" id="clear-button" type="button" disabled>Limpar diagrama</button>
+    <button class="button clear-button" id="clear-button" type="button" disabled>Limpar diagrama</button>
   </section>
 
   <div class="workspace">
