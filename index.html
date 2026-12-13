@@ -9,26 +9,26 @@
 <title>Editor de braço</title>
 <style>
 :root {
-  color-scheme: dark;
-  --color-app-bg:#151719;
-  --color-panel-bg:#202326;
-  --color-panel-raised:#292d31;
-  --color-artboard-bg:#eef1f2;
-  --color-artboard-rule:#7a858d;
-  --color-text-primary:#f5f6f6;
-  --color-text-muted:#b9c0c5;
-  --color-text-inverse:#202428;
-  --color-selection:#c83d3a;
-  --color-selection-strong:#9e2826;
-  --color-diagram-ink:#30363b;
-  --color-string:#806d4d;
-  --color-focus:#6ec8ff;
-  --color-focus-artboard:#006aa6;
-  --color-destructive:#ff8b85;
-  --color-border:#444a50;
-  --color-disabled:#747b81;
-  --color-success:#8fd6ad;
-  --color-error:#ffb0aa;
+  color-scheme: light;
+  --color-app-bg:#f3f3fa;
+  --color-panel-bg:#ffffff;
+  --color-panel-raised:#fafafd;
+  --color-artboard-bg:#ffffff;
+  --color-artboard-rule:#b7b6cb;
+  --color-text-primary:#201d39;
+  --color-text-muted:#615f77;
+  --color-text-inverse:#ffffff;
+  --color-selection:#6041d9;
+  --color-selection-strong:#6041d9;
+  --color-diagram-ink:#24213f;
+  --color-string:#65627b;
+  --color-focus:#4121bc;
+  --color-focus-artboard:#6745df;
+  --color-destructive:#b32844;
+  --color-border:#deddea;
+  --color-disabled:#858298;
+  --color-success:#126443;
+  --color-error:#b32844;
   --color-white:#ffffff;
   --color-shadow:rgb(0 0 0 / .28);
   --color-hit-hover:rgb(110 200 255 / .14);
@@ -41,40 +41,36 @@
   --color-marker-teal:#0d9488;
   --color-marker-pink:#e91e63;
   --color-marker-gray:#6b7280;
-  --radius-sm:6px;
-  --radius-md:12px;
+  --radius-sm:9px;
+  --radius-md:16px;
   --radius-lg:18px;
   --space-sm:6px;
   --space-md:10px;
-  --space-lg:14px;
-  --text-label:.72rem;
+  --space-lg:20px;
+  --text-label:13px;
   --text-body:.8rem;
   --control-min:44px;
 }
 *{box-sizing:border-box}
 html{background:var(--color-app-bg)}
-body{margin:0;min-width:320px;min-height:100vh;background:var(--color-app-bg);color:var(--color-text-primary);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.45}
+body{margin:0;min-width:320px;min-height:100vh;background:var(--color-app-bg);color:var(--color-text-primary);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.45}
 button,input,select{font:inherit}
 button{color:inherit}
 .skip-link{position:fixed;z-index:20;top:8px;left:8px;padding:10px 14px;background:var(--color-focus);color:var(--color-text-inverse);border-radius:var(--radius-sm);transform:translateY(-160%)}
 .skip-link:focus{transform:none}
 .app{width:min(1440px,100%);margin:auto;padding:clamp(16px,3vw,40px)}
-.masthead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:14px}
-.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--color-border);border-radius:50%;color:var(--color-selection);font:700 14px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.08em}
-h1{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);font-weight:680;letter-spacing:-.035em}
-.masthead p{margin:3px 0 0;color:var(--color-text-muted);font-size:.86rem}
-.edition{color:var(--color-text-muted);font:600 .72rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.04em;text-align:right}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px}
 .command-bar,.panel{background:var(--color-panel-bg);border:1px solid var(--color-border);border-radius:var(--radius-md)}
-.command-bar{display:flex;align-items:start;flex-wrap:wrap;gap:var(--space-md);padding:12px;margin-bottom:var(--space-lg);overflow:visible}
+.command-bar{display:flex;align-items:start;flex-wrap:wrap;gap:16px;padding:18px;margin-bottom:var(--space-lg);overflow:visible}
 .field{display:grid;gap:5px;min-width:0}
-.field>label,.field-label{color:var(--color-text-muted);font-size:var(--text-label);font-weight:700;letter-spacing:.07em;text-transform:uppercase}
-.field.tuning{min-width:210px}
-.field.title{flex:1;min-width:180px;max-width:360px}
-.field.position{min-width:200px;width:auto;flex:1;max-width:380px}
-.window-map{display:flex;gap:2px;margin-top:4px}
-.window-tick{flex:1;min-width:0;height:16px;padding:0;border:1px solid var(--color-border);border-radius:2px;background:var(--color-panel-raised);cursor:pointer}
-.window-tick[aria-pressed="true"]{background:var(--color-selection);border-color:var(--color-selection-strong)}
+.field>label,.field-label{color:var(--color-text-muted);font-size:var(--text-label);font-weight:700;}
+.field.tuning{min-width:210px;flex:1.2}
+.field.title{flex:1.4;min-width:220px}
+.field.position{width:164px}
+.window-map{display:flex;gap:3px;margin-top:10px}
+.window-tick{flex:1;min-width:0;height:32px;padding:0;border:0;background:#e5e3f1;border-radius:4px;cursor:pointer}
+.window-tick[aria-pressed="true"]{background:var(--color-selection);color:white}
 .window-tick:focus-visible{outline:2px solid var(--color-focus);outline-offset:1px}
 .mobile-quick{display:none;gap:var(--space-sm);margin-bottom:var(--space-sm)}
 .mobile-quick .tool-bar-button{flex:1;min-height:var(--control-min)}
@@ -88,18 +84,18 @@ h1{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);font-weight:680;letter-spacing:-
 .button:disabled{color:var(--color-disabled);cursor:not-allowed}
 .button.icon{width:var(--control-min);padding:0;font-size:1.1rem}
 .button.danger{color:var(--color-destructive)}
-.command-spacer{flex:1}
+
 .button-cluster{display:flex;gap:var(--space-sm)}
-.history-cluster,.transpose-cluster,.clear-button,.actions-cluster{margin-top:22px}.clear-button{color:var(--color-text-muted)}.clear-button:hover:not(:disabled),.clear-button:focus-visible:not(:disabled){color:var(--color-destructive);border-color:var(--color-destructive)}.actions-cluster{margin-left:auto;align-items:center}.cluster-divider{width:1px;align-self:stretch;min-height:var(--control-min);background:var(--color-border);margin:0 2px}.export-menu{position:relative}.export-popover{position:absolute;right:0;top:calc(100% + 4px);z-index:12;min-width:168px;padding:var(--space-sm);display:grid;gap:var(--space-sm);background:var(--color-panel-bg);border:1px solid var(--color-border);border-radius:var(--radius-sm);box-shadow:0 8px 20px var(--color-shadow)}.export-popover[hidden]{display:none!important}.export-menu-item:nth-child(3){border-top:1px solid var(--color-border);margin-top:2px;padding-top:var(--space-sm)}.export-menu-item{width:100%;justify-content:flex-start}
+.actions-cluster{margin-top:24px}.clear-button{color:var(--color-text-muted)}.clear-button:hover:not(:disabled),.clear-button:focus-visible:not(:disabled){color:var(--color-destructive);border-color:var(--color-destructive)}.actions-cluster{margin-left:auto;align-items:center}.cluster-divider{width:1px;align-self:stretch;min-height:var(--control-min);background:var(--color-border);margin:0 2px}.export-menu{position:relative}.export-popover{position:absolute;right:0;top:calc(100% + 4px);z-index:12;min-width:168px;padding:var(--space-sm);display:grid;gap:var(--space-sm);background:var(--color-panel-bg);border:1px solid var(--color-border);border-radius:var(--radius-sm);box-shadow:0 8px 20px var(--color-shadow)}.export-popover[hidden]{display:none!important}.export-menu-item:nth-child(3){border-top:1px solid var(--color-border);margin-top:2px;padding-top:var(--space-sm)}.export-menu-item{min-height:46px;width:100%;justify-content:flex-start}
 .position-control{display:grid;grid-template-columns:var(--control-min) minmax(0,1fr) var(--control-min);gap:var(--space-sm)}
 .error{margin:4px 0 0;color:var(--color-error);font-size:.76rem}.error:empty{display:none}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--space-lg);align-items:start}
 .artboard-panel{min-width:0;overflow:hidden}
-.panel-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border-bottom:1px solid var(--color-border)}
-.panel-title{margin:0;font-size:var(--text-body);font-weight:720;letter-spacing:.08em;text-transform:uppercase}
+.panel-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;min-height:65px;border-bottom:1px solid var(--color-border)}
+.panel-title{margin:0;font-size:17px;letter-spacing:-.03em}
 .window-readout{color:var(--color-text-muted);font:600 .75rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace}
-.artboard-pad{padding:clamp(10px,2vw,24px);background:var(--color-panel-raised)}
-.board-canvas{position:relative;width:100%;aspect-ratio:1200/440;background:var(--color-artboard-bg);border-radius:var(--radius-sm);overflow:hidden;box-shadow:0 8px 20px var(--color-shadow);touch-action:pan-y;cursor:grab}
+.artboard-pad{padding:clamp(10px,2vw,26px)}
+.board-canvas{position:relative;width:100%;aspect-ratio:1200/440;background:var(--color-artboard-bg);border-radius:var(--radius-sm);overflow:hidden;touch-action:pan-y;cursor:grab}
 .board-canvas.is-panning,.board-canvas.is-panning .grid-cell{cursor:grabbing}
 #fretboard-svg,.hit-grid{position:absolute;inset:0;width:100%;height:100%}
 #fretboard-svg{display:block}
@@ -119,15 +115,15 @@ h1{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);font-weight:680;letter-spacing:-
 .note-badge[data-type="outline"]{border-color:var(--preview-color);background:var(--color-artboard-bg);color:var(--preview-color)}
 .note-badge:is([data-type="muted"],[data-type="step"]){background:transparent;color:var(--color-text-primary)}.note-badge[data-type="muted"]{border-color:transparent;font-size:1.7rem}.note-badge[data-type="step"]{border-color:var(--color-selection)}
 .note-badge[data-long="true"]{font-size:.7rem}
-.selection-kicker{color:var(--color-text-muted);font-size:var(--text-label);text-transform:uppercase;letter-spacing:.08em}
+.selection-kicker{color:var(--color-text-muted);font-size:var(--text-label);}
 .selection-name{margin-top:3px;font-weight:700}
 .mode-group,.style-group{display:grid;gap:var(--space-sm)}
 .mode-group{grid-template-columns:repeat(2,minmax(0,1fr))}.style-group{grid-template-columns:repeat(3,minmax(0,1fr))}
 .field-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .tool-bar-button{min-width:0;min-height:44px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-panel-raised);color:var(--color-text-muted);cursor:pointer;font-size:.74rem;font-weight:700}
 .tool-bar-button span{display:block;margin-bottom:2px;font-size:1.1rem}
-.mode-button span{display:inline;margin:0 5px 0 0}.mode-button[aria-pressed="true"]{border-color:var(--color-selection);background:var(--color-selection);color:var(--color-white);box-shadow:inset 0 0 0 2px var(--color-white)}
-.style-group .tool-bar-button[aria-pressed="true"]{border-color:var(--color-selection);color:var(--color-text-primary);box-shadow:inset 0 0 0 1px var(--color-selection)}
+.mode-button span{display:inline;margin:0 5px 0 0}.mode-button[aria-pressed="true"]{border-color:var(--color-selection);background:var(--color-selection);color:var(--color-white);}
+.style-group .tool-bar-button[aria-pressed="true"]{border-color:var(--color-selection);background:#f0edff;color:var(--color-selection);box-shadow:inset 0 0 0 1px var(--color-selection)}
 
 .connection-list{margin:0;padding:0;list-style:none;display:grid;gap:var(--space-sm)}
 .inspector details{border-top:1px solid var(--color-border);padding-top:var(--space-sm)}.inspector details summary{min-height:44px;cursor:pointer}
@@ -147,13 +143,38 @@ h1{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);font-weight:680;letter-spacing:-
 .shortcut-help{margin:4px 0;color:var(--color-text-muted);font-size:.75rem}
 .status{margin:var(--space-lg) 2px 0;min-height:22px;color:var(--color-success);font-size:var(--text-body)}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+h1{font-size:26px;letter-spacing:-.055em;margin:0}
+.brand span{border-left:1px solid #cccadd;padding-left:14px;color:#615f77}
+#export-menu-toggle{background:#6041d9;color:white;padding-inline:19px}
+.command-bar,.panel{box-shadow:0 3px 9px #28205206}
+#start-fret{text-align:center;appearance:textfield}
+#start-fret::-webkit-inner-spin-button{display:none}
+.guide{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-weight:600;font-size:13px}
+.guide input{appearance:none;margin:0;background:#88859c;border-radius:20px;padding:3px;width:36px;cursor:pointer}
+.guide input:checked{background:#6041d9}
+.guide input:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:white}
+.guide input:checked:before{margin-left:auto}
+.grid-cell span{display:none;pointer-events:none}
+.artboard-panel:has(input:checked) .grid-cell span,.grid-cell:hover span{background:#eeeaff;color:#483399;display:inline-grid;place-items:center;border-radius:50%;width:24px;height:24px;font:bold 11px sans-serif}
+.strip{display:flex;gap:24px;border-top:1px solid var(--color-border);padding:20px;font-size:13px}
+.range{flex:1;container-type:inline-size}
+.window-tick:hover{outline:2px solid #35266d}
+@container(min-width:465px){.window-tick:after{content:attr(data-fret);font-size:11px;font-weight:600}}
+@container(max-width:464px){.window-tick:nth-child(4n+1):after{content:attr(data-fret);position:absolute;transform:translate(-50%,20px);font-size:11px;color:#615f77}.window-map{margin-bottom:16px}}
+.transpose-cluster{margin-top:5px}
+.selection-card{background:#f3f1ff;border-radius:12px;padding:10px}
+.selection-name{font-size:13px}
+.tool-bar-button{padding:7px 2px}
+.mode-button{font-size:14px}
+.color-swatch{border-width:6px}
+.inspector-body{gap:18px}
 @media(max-width:980px){
-  .command-bar{flex-wrap:wrap}.command-spacer{display:none}.workspace{grid-template-columns:1fr}.inspector{position:static}.inspector-body{grid-template-columns:1fr;align-items:start}.inspector-actions{grid-column:auto}.field.tuning{flex:1}.actions-cluster{margin-left:auto}
+  .command-bar{display:grid;grid-template-columns:1fr 1fr}.workspace{grid-template-columns:1fr}.inspector{position:static}.inspector-body{grid-template-columns:1fr;align-items:start}.inspector-actions{grid-column:auto}.field.tuning{flex:1}.actions-cluster{margin-left:auto}
 }
 @media(max-width:767px){
-  .app{padding:12px}.masthead{align-items:center;margin-bottom:14px}.edition{display:none}.brand-mark{width:38px;height:38px}.masthead p{font-size:.78rem}
-  .command-bar{display:grid;grid-template-columns:1fr;padding:var(--space-md)}.field.tuning,.field.position,.field.title{width:auto;min-width:0;grid-column:1}.field.position{max-width:none}.position-control{grid-template-columns:var(--control-min) 1fr var(--control-min)}.actions-cluster{grid-column:1;grid-row:2;margin-top:0;justify-content:flex-end}.transpose-cluster{grid-column:1;margin-top:0}.transpose-cluster .button{flex:1}.clear-button{grid-column:1;margin-top:0}
-  .mobile-quick{display:flex}
+  .app{padding:12px}.brand span{display:none}.brand{gap:6px}.brand svg{width:32px;height:32px}.brand h1{font-size:20px}
+  .command-bar{display:grid;grid-template-columns:1fr;padding:10px;gap:9px}.field.position{width:100%}.actions-cluster{margin:0;justify-content:space-between}.strip{flex-direction:column}.transpose-cluster button{flex:1}
+  .mobile-quick{display:flex;margin-bottom:14px}
   .workspace{gap:var(--space-md)}.panel-header{padding:11px 12px}.artboard-pad{padding:7px}.board-canvas{aspect-ratio:12/11}.board-caption{display:block}.board-caption span{display:block;text-align:left!important}
   .inspector-body{display:grid;grid-template-columns:1fr;padding:var(--space-lg)}.inspector-actions{grid-column:auto}.grid-cell{min-width:var(--control-min);min-height:var(--control-min)}.status{position:fixed;z-index:10;left:12px;right:12px;bottom:12px;margin:0;padding:11px 13px;border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-panel-bg);box-shadow:0 8px 20px var(--color-shadow);opacity:0;pointer-events:none}.status.visible{opacity:1}
 }
@@ -161,7 +182,7 @@ h1{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);font-weight:680;letter-spacing:-
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.button:active:not(:disabled){transform:none}}
 @media print{
   @page{size:A4 landscape;margin:10mm}
-  .skip-link,.masthead,.command-bar,.inspector,.board-caption,.status,.panel-header,.hit-grid,.mobile-quick{display:none!important}
+  .strip,.skip-link,.masthead,.command-bar,.inspector,.board-caption,.status,.panel-header,.hit-grid,.mobile-quick{display:none!important}
   html,body{background:#fff;color:#000}
   .app{width:auto;max-width:none;padding:0;margin:0}
   .workspace{display:block}
@@ -175,11 +196,24 @@ h1{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);font-weight:680;letter-spacing:-
 <a class="skip-link" href="#fretboard-grid">Ir para o braço</a>
 <main class="app">
   <header class="masthead">
-    <div class="brand"><div class="brand-mark" aria-hidden="true">EAD</div><div><h1>Editor de braço</h1><p>Construa diagramas precisos, casa por casa.</p></div></div>
-    <div class="edition">6 cordas · 24 casas<br>edição local</div>
+    <div class="brand"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6041d9"/><path stroke="white" stroke-width="3" stroke-linecap="round" d="M8 18v5m6-10v14m6-20v26m6-21v14m6-10v5"/></svg><h1>Fretboard</h1><span>Editor de braço</span></div>
+      <div class="export-menu">
+        <button class="button" id="export-menu-toggle" type="button" aria-expanded="false" aria-haspopup="menu">Diagrama <span aria-hidden="true">▾</span></button>
+        <div class="export-popover" id="export-popover" role="menu" hidden>
+          <button class="button export-menu-item" id="import-json" type="button" role="menuitem">Importar JSON</button>
+          <button class="button export-menu-item" id="export-json" type="button" role="menuitem">Baixar JSON</button>
+          <button class="button export-menu-item" id="export-svg" type="button" role="menuitem">Baixar SVG</button>
+          <button class="button export-menu-item" id="export-png" type="button" role="menuitem">Baixar PNG</button>
+        </div>
+      </div>
+      <input hidden id="import-json-input" type="file" accept="application/json,.json">
   </header>
 
   <section class="command-bar" aria-label="Comandos do diagrama">
+    <div class="field title">
+      <label for="diagram-title">Título do diagrama</label>
+      <input class="control" id="diagram-title" type="text" maxlength="48" placeholder="FRETBOARD / 06 STRING" autocomplete="off">
+    </div>
     <div class="field tuning">
       <label for="tuning-select">Afinação</label>
       <select class="control" id="tuning-select">
@@ -197,39 +231,20 @@ h1{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);font-weight:680;letter-spacing:-
         <input class="control" id="start-fret" type="number" min="0" max="24" inputmode="numeric" value="0" aria-describedby="start-fret-error">
         <button class="button icon" id="next-fret" type="button" aria-label="Avançar uma casa">→</button>
       </div>
-      <div class="window-map" id="window-map" role="group" aria-label="Mapa de casas 0 a 24"></div>
       <p class="error" id="start-fret-error"></p>
     </div>
-    <div class="field title">
-      <label for="diagram-title">Título do diagrama</label>
-      <input class="control" id="diagram-title" type="text" maxlength="48" placeholder="FRETBOARD / 06 STRING" autocomplete="off">
-    </div>
-    <div class="command-spacer"></div>
+
     <div class="button-cluster actions-cluster" aria-label="Histórico e diagrama">
       <button class="button icon" id="undo-button" type="button" aria-label="Desfazer" title="Desfazer (Ctrl ou ⌘ + Z)" disabled>↶</button>
       <button class="button icon" id="redo-button" type="button" aria-label="Refazer" title="Refazer (Ctrl ou ⌘ + Shift + Z)" disabled>↷</button>
       <div class="cluster-divider" aria-hidden="true"></div>
-      <div class="export-menu">
-        <button class="button" id="export-menu-toggle" type="button" aria-expanded="false" aria-haspopup="menu">Diagrama <span aria-hidden="true">▾</span></button>
-        <div class="export-popover" id="export-popover" role="menu" hidden>
-          <button class="button export-menu-item" id="import-json" type="button" role="menuitem">Importar JSON</button>
-          <button class="button export-menu-item" id="export-json" type="button" role="menuitem">Baixar JSON</button>
-          <button class="button export-menu-item" id="export-svg" type="button" role="menuitem">Baixar SVG</button>
-          <button class="button export-menu-item" id="export-png" type="button" role="menuitem">Baixar PNG</button>
-        </div>
-      </div>
-      <input hidden id="import-json-input" type="file" accept="application/json,.json">
+      <button class="button clear-button" id="clear-button" type="button" disabled>Limpar diagrama</button>
     </div>
-    <div class="button-cluster transpose-cluster" aria-label="Transpor forma">
-      <button class="button" id="transpose-down" type="button" aria-label="Transpor forma uma casa em direção ao nut" disabled>−1 casa</button>
-      <button class="button" id="transpose-up" type="button" aria-label="Transpor forma uma casa em direção ao corpo" disabled>+1 casa</button>
-    </div>
-    <button class="button clear-button" id="clear-button" type="button" disabled>Limpar diagrama</button>
   </section>
 
   <div class="workspace">
     <section class="panel artboard-panel" aria-labelledby="artboard-title">
-      <div class="panel-header"><h2 class="panel-title" id="artboard-title">Prancha</h2><div class="window-readout" id="window-readout"></div></div>
+      <div class="panel-header"><h2 class="panel-title" id="artboard-title">Braço</h2><label class="guide"><input type="checkbox">Mostrar notas</label></div>
       <div class="artboard-pad">
         <div class="mobile-quick" aria-label="Ferramentas rápidas">
           <button class="tool-bar-button mode-button" type="button" data-tool="marker" aria-pressed="true"><span aria-hidden="true">●</span>Marcar</button>
@@ -241,6 +256,18 @@ h1{margin:0;font-size:clamp(1.35rem,2.2vw,2rem);font-weight:680;letter-spacing:-
           <div class="hit-grid" id="fretboard-grid" role="grid" aria-label="Posições do braço. Arraste horizontalmente para mover a janela de casas; setas e Enter ou Espaço para navegar."></div>
         </div>
         <div class="board-caption"><span id="board-caption-primary">Corda 1 no topo · corda 6 na base</span><span id="board-hint">Arraste horizontalmente para mover a janela · nota pela afinação</span></div>
+      </div>
+      <div class="strip">
+        <div class="range">
+          <div class="field-heading"><b>Casas visíveis</b><span class="window-readout" id="window-readout"></span></div>
+          <div class="window-map" id="window-map" role="group" aria-label="Mapa de casas 0 a 24"></div>
+        </div>
+        <div><b>Transpor forma</b>
+          <div class="button-cluster transpose-cluster" aria-label="Transpor forma">
+      <button class="button" id="transpose-down" type="button" aria-label="Transpor forma uma casa em direção ao nut" disabled>−1 casa</button>
+      <button class="button" id="transpose-up" type="button" aria-label="Transpor forma uma casa em direção ao corpo" disabled>+1 casa</button>
+    </div>
+        </div>
       </div>
     </section>
 
@@ -270,7 +297,7 @@ const MAX_FRET=24;
 const HISTORY_LIMIT=50;
 const compactMedia=window.matchMedia("(max-width: 767px)");
 const touchMedia=window.matchMedia("(pointer: coarse)");
-const expandedGeometry={height:1100,left:20,labelWidth:80,nutWidth:154,right:20,top:170,bottom:970};
+const expandedGeometry={height:1100,left:20,labelWidth:80,nutWidth:154,right:20,top:210,bottom:970};
 const desktopGeometry={height:440,left:38,labelWidth:102,nutWidth:58,right:38,top:92,bottom:354};
 const GEOMETRY={width:1200,...(compactMedia.matches||touchMedia.matches?expandedGeometry:desktopGeometry)};
 const TUNINGS={
@@ -431,25 +458,25 @@ function geometry(){const frets=visibleFretNumbers();const nut=nutVisible();cons
 function positionX(geo,fret){if(fret===0)return geo.nut?geo.nutX+geo.nutWidth/2:null;const index=geo.frets.indexOf(fret);return index<0?null:geo.fretX(index)}
 
 function renderSvg(){
-  const colors=palette();const geo=geometry();const fontScale=editor.visibleFrets===6?3.1:GEOMETRY.height>440?1.6:1;const title=displayedDiagramTitle();const titleBudget=GEOMETRY.width-GEOMETRY.left-GEOMETRY.right;const root=document.createDocumentFragment();
+  const colors=palette();const geo=geometry();const fontScale=editor.visibleFrets===6?3.1:GEOMETRY.height>440?1.6:1;const title=displayedDiagramTitle();const titleBudget=GEOMETRY.width-GEOMETRY.left-GEOMETRY.right-(geo.nut?0:148*fontScale);const root=document.createDocumentFragment();
   refs.svg.setAttribute("viewBox",`0 0 ${GEOMETRY.width} ${GEOMETRY.height}`);
   append(root,"title",{id:"svg-title"},title);append(root,"desc",{id:"svg-description"},`Violão ou guitarra de seis cordas, afinação ${currentTuning().name}, casas ${geo.frets[0]} a ${geo.frets.at(-1)}${geo.nut?", a partir do nut":`, ${editor.startFret}ª posição`}.`);
   append(root,"rect",{width:GEOMETRY.width,height:GEOMETRY.height,fill:colors.artboard});
-  append(root,"text",{x:GEOMETRY.left,y:38,fill:colors.ink,"font-size":15*fontScale,"font-family":"ui-monospace, monospace","font-weight":700,"letter-spacing":2,"data-fit":titleBudget},title);
-  append(root,"line",{x1:GEOMETRY.left,y1:55,x2:GEOMETRY.width-GEOMETRY.right,y2:55,stroke:colors.rule,"stroke-width":1});
+  append(root,"text",{x:GEOMETRY.left,y:GEOMETRY.height>440?58:29,fill:colors.ink,"font-size":18*fontScale,"font-family":"ui-monospace, monospace","font-weight":700,"letter-spacing":2,"data-fit":titleBudget},title);
+  append(root,"line",{x1:GEOMETRY.left,y1:GEOMETRY.height>440?80:39,x2:GEOMETRY.width-GEOMETRY.right,y2:GEOMETRY.height>440?80:39,stroke:colors.rule,"stroke-width":1});
   if(geo.nut){
-    append(root,"rect",{x:geo.nutX,y:GEOMETRY.top-24,width:geo.nutWidth,height:GEOMETRY.bottom-GEOMETRY.top+48,fill:colors.rule});
-    append(root,"text",{x:geo.nutX+geo.nutWidth/2,y:75,fill:colors.ink,"font-size":11*fontScale,"font-family":"ui-monospace, monospace","text-anchor":"middle"},"NUT")
-  }else append(root,"text",{x:GEOMETRY.width-GEOMETRY.right,y:38,fill:colors.ink,"font-size":13*fontScale,"font-family":"ui-monospace, monospace","font-weight":700,"letter-spacing":1,"text-anchor":"end"},`${editor.startFret}ª POSIÇÃO`);
+    append(root,"rect",{x:geo.nutX,y:GEOMETRY.top-24,width:geo.nutWidth,height:GEOMETRY.bottom-GEOMETRY.top+48,fill:"#e4e1f4"});
+    append(root,"text",{x:geo.nutX+geo.nutWidth/2,y:GEOMETRY.height>440?132:56,fill:colors.ink,"font-size":12*fontScale,"font-family":"ui-monospace, monospace","text-anchor":"middle"},"NUT")
+  }else append(root,"text",{x:GEOMETRY.width-GEOMETRY.right,y:GEOMETRY.height>440?58:29,fill:colors.ink,"font-size":16*fontScale,"font-family":"ui-monospace, monospace","font-weight":700,"letter-spacing":1,"text-anchor":"end"},`${editor.startFret}ª POSIÇÃO`);
   geo.frets.forEach((fret,index)=>{
     const left=geo.fretStart+index*geo.fretWidth;append(root,"rect",{x:left,y:GEOMETRY.top-24,width:geo.fretWidth,height:GEOMETRY.bottom-GEOMETRY.top+48,fill:colors.artboard,stroke:colors.rule,"stroke-width":1});
-    append(root,"text",{x:geo.fretX(index),y:75,fill:colors.ink,"font-size":13*fontScale,"font-family":"ui-monospace, monospace","font-weight":700,"text-anchor":"middle"},String(fret));
+    append(root,"text",{x:geo.fretX(index),y:GEOMETRY.height>440?132:56,fill:colors.ink,"font-size":16*fontScale,"font-family":"ui-monospace, monospace","font-weight":700,"text-anchor":"middle"},String(fret));
     if([3,5,7,9,12,15,17,19,21,24].includes(fret)){const dots=fret===12||fret===24?[-8,8]:[0];dots.forEach(offset=>append(root,"circle",{cx:geo.fretX(index)+offset,cy:GEOMETRY.bottom+40,r:3.5*fontScale,fill:colors.ink}))}
   });
   for(let stringIndex=0;stringIndex<6;stringIndex+=1){
     const y=geo.stringY(stringIndex);const tuningLabel=currentTuning().notes[stringIndex].replace(/-?\d/,"");
-    append(root,"text",{x:geo.nutX-18,y:y+5,fill:colors.ink,"font-size":14*fontScale,"font-family":"ui-monospace, monospace","font-weight":700,"text-anchor":"end"},tuningLabel);
-    append(root,"text",{x:GEOMETRY.left,y:y+4,fill:colors.ink,"font-size":10*fontScale,"font-family":"ui-monospace, monospace"},String(stringIndex+1).padStart(2,"0"));
+    append(root,"text",{x:geo.nutX-18,y:y+5*fontScale,fill:colors.ink,"font-size":17*fontScale,"font-family":"ui-monospace, monospace","font-weight":700,"text-anchor":"end"},tuningLabel);
+    if(editor.visibleFrets!==6)append(root,"text",{x:GEOMETRY.left,y:y+4,fill:colors.ink,"font-size":10*fontScale,"font-family":"ui-monospace, monospace"},String(stringIndex+1).padStart(2,"0"));
     append(root,"line",{x1:geo.nutX,y1:y,x2:geo.fretStart+geo.gridWidth,y2:y,stroke:colors.string,"stroke-width":1+stringIndex*.45});
   }
   const connectionLayer=append(root,"g",{"data-diagram-layer":"connections"});drawConnections(connectionLayer,geo,colors);
@@ -458,7 +485,7 @@ function renderSvg(){
     const x=positionX(geo,marker.fret);if(x===null)return;drawMarker(markerLayer,marker,x,geo.stringY(marker.stringIndex),colors)
   });
   const editorLayer=append(root,"g",{"data-editor-layer":"true"});const focus=editor.focusedPosition;const focusX=positionX(geo,focus.fret);
-  if(focusX!==null){const x=focusX;const y=geo.stringY(focus.stringIndex);append(editorLayer,"line",{x1:x,y1:GEOMETRY.top-22,x2:x,y2:GEOMETRY.bottom+22,stroke:colors.focus,"stroke-width":1,"stroke-dasharray":"4 5"});append(editorLayer,"line",{x1:geo.nutX-5,y1:y,x2:geo.fretStart+geo.gridWidth,y2:y,stroke:colors.focus,"stroke-width":1,"stroke-dasharray":"4 5"});append(editorLayer,"circle",{cx:x,cy:y,r:24,fill:"none",stroke:colors.focus,"stroke-width":2})}
+  if(focusX!==null&&refs.grid.contains(document.activeElement)){const x=focusX;const y=geo.stringY(focus.stringIndex);append(editorLayer,"line",{x1:x,y1:GEOMETRY.top-22,x2:x,y2:GEOMETRY.bottom+22,stroke:colors.focus,"stroke-width":1,"stroke-dasharray":"4 5"});append(editorLayer,"line",{x1:geo.nutX-5,y1:y,x2:geo.fretStart+geo.gridWidth,y2:y,stroke:colors.focus,"stroke-width":1,"stroke-dasharray":"4 5"});append(editorLayer,"circle",{cx:x,cy:y,r:24,fill:"none",stroke:colors.focus,"stroke-width":2})}
   const selected=selectedMarker();if(selected){const selectedX=positionX(geo,selected.fret);if(selectedX!==null)append(editorLayer,"circle",{cx:selectedX,cy:geo.stringY(selected.stringIndex),r:29,fill:"none",stroke:colors.selection,"stroke-width":3})}
   if(editor.linkFrom){const source=markerById(editor.linkFrom);if(source){const sourceX=positionX(geo,source.fret);if(sourceX!==null)append(editorLayer,"circle",{cx:sourceX,cy:geo.stringY(source.stringIndex),r:32,fill:"none",stroke:colors.focus,"stroke-width":2,"stroke-dasharray":"5 4"})}}
   refs.svg.replaceChildren(root);fitMarkerLabels()
@@ -469,7 +496,7 @@ function fitMarkerLabels(){refs.svg.querySelectorAll("[data-fit]").forEach(node=
 
 function renderGrid(){
   const geo=geometry();const focusedKey=`${editor.focusedPosition.stringIndex}:${editor.focusedPosition.fret}`;const fragment=document.createDocumentFragment();
-  for(let stringIndex=0;stringIndex<6;stringIndex+=1){const row=document.createElement("div");row.className="grid-row";row.setAttribute("role","row");visiblePositions().forEach(fret=>{const button=document.createElement("button");button.type="button";button.className="grid-cell";button.setAttribute("role","gridcell");button.dataset.stringIndex=String(stringIndex);button.dataset.fret=String(fret);button.setAttribute("aria-label",positionLabel(stringIndex,fret));const marker=markerAt(stringIndex,fret);button.setAttribute("aria-selected",String(Boolean(marker&&marker.id===editor.selectedMarkerId)));button.tabIndex=`${stringIndex}:${fret}`===focusedKey?0:-1;const x=positionX(geo,fret);const width=fret===0?geo.nutWidth:geo.fretWidth;const height=Math.max(44,geo.rowGap*.82);button.style.left=`${x/GEOMETRY.width*100}%`;button.style.top=`${geo.stringY(stringIndex)/GEOMETRY.height*100}%`;button.style.width=`${width/GEOMETRY.width*100}%`;button.style.height=`${height/GEOMETRY.height*100}%`;button.addEventListener("click",()=>{if(skip){skip=0;return}activatePosition(stringIndex,fret)});button.addEventListener("focus",()=>{editor.focusedPosition={stringIndex,fret};renderSvg()});button.addEventListener("keydown",handleGridKey);row.append(button)});fragment.append(row)}
+  for(let stringIndex=0;stringIndex<6;stringIndex+=1){const row=document.createElement("div");row.className="grid-row";row.setAttribute("role","row");visiblePositions().forEach(fret=>{const button=document.createElement("button");button.type="button";button.className="grid-cell";button.setAttribute("role","gridcell");button.dataset.stringIndex=String(stringIndex);button.dataset.fret=String(fret);button.setAttribute("aria-label",positionLabel(stringIndex,fret));const marker=markerAt(stringIndex,fret);if(!marker){const guide=document.createElement("span");guide.textContent=noteAt(stringIndex,fret).pitchClass;button.append(guide)}button.setAttribute("aria-selected",String(Boolean(marker&&marker.id===editor.selectedMarkerId)));button.tabIndex=`${stringIndex}:${fret}`===focusedKey?0:-1;const x=positionX(geo,fret);const width=fret===0?geo.nutWidth:geo.fretWidth;const height=Math.max(44,geo.rowGap*.82);button.style.left=`${x/GEOMETRY.width*100}%`;button.style.top=`${geo.stringY(stringIndex)/GEOMETRY.height*100}%`;button.style.width=`${width/GEOMETRY.width*100}%`;button.style.height=`${height/GEOMETRY.height*100}%`;button.addEventListener("click",()=>{if(skip){skip=0;return}activatePosition(stringIndex,fret)});button.addEventListener("focus",()=>{editor.focusedPosition={stringIndex,fret};renderSvg()});button.addEventListener("keydown",handleGridKey);row.append(button)});fragment.append(row)}
   refs.grid.replaceChildren(fragment)
 }
 function handleGridKey(event){const stringIndex=Number(event.currentTarget.dataset.stringIndex);const fret=Number(event.currentTarget.dataset.fret);const columns=visiblePositions();let row=stringIndex;let column=columns.indexOf(fret);if(event.key==="ArrowLeft")column=Math.max(0,column-1);else if(event.key==="ArrowRight")column=Math.min(columns.length-1,column+1);else if(event.key==="ArrowUp")row=Math.max(0,row-1);else if(event.key==="ArrowDown")row=Math.min(5,row+1);else if(event.key==="Home")column=0;else if(event.key==="End")column=columns.length-1;else return;event.preventDefault();const target=refs.grid.querySelector(`[data-string-index="${row}"][data-fret="${columns[column]}"]`);if(target){editor.focusedPosition={stringIndex:row,fret:columns[column]};target.focus()}}
