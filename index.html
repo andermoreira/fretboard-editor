@@ -145,6 +145,8 @@ button{color:inherit}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 h1{font-size:26px;letter-spacing:-.055em;margin:0}
 .brand span{border-left:1px solid #cccadd;padding-left:14px;color:#615f77}
+#examples{width:135px;margin-left:auto;font-weight:600}
+@media(max-width:520px){.masthead{flex-wrap:wrap}.export-menu{margin-left:auto}#examples{order:1;width:100%}}
 #export-menu-toggle{background:#6041d9;color:white;padding-inline:19px}
 .command-bar,.panel{box-shadow:0 3px 9px #28205206}
 #start-fret{text-align:center;appearance:textfield}
@@ -197,6 +199,7 @@ h1{font-size:26px;letter-spacing:-.055em;margin:0}
 <main class="app">
   <header class="masthead">
     <div class="brand"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6041d9"/><path stroke="white" stroke-width="3" stroke-linecap="round" d="M8 18v5m6-10v14m6-20v26m6-21v14m6-10v5"/></svg><h1>Fretboard</h1><span>Editor de braço</span></div>
+    <select id="examples" class="control" aria-label="Exemplos"><option disabled selected>Exemplos</option></select>
       <div class="export-menu">
         <button class="button" id="export-menu-toggle" type="button" aria-expanded="false" aria-haspopup="menu">Diagrama <span aria-hidden="true">▾</span></button>
         <div class="export-popover" id="export-popover" role="menu" hidden>
@@ -537,7 +540,41 @@ function parseMarker(raw,seen){if(!raw||typeof raw!=="object")throw new Error("i
 function parseConnection(raw,ids,seen){if(!raw||typeof raw!=="object")throw new Error("invalid_connection");const a=typeof raw.a==="string"?raw.a:null,b=typeof raw.b==="string"?raw.b:null;if(!a||!b||a===b||!ids.has(a)||!ids.has(b))throw new Error("invalid_connection");const color=raw.color===null?null:raw.color;if(!isMarkerColor(color))throw new Error("invalid_connection");const pair=normalizeConnectionPair(a,b),key=connectionKey(pair[0],pair[1]);if(seen.has(key))throw new Error("invalid_connection");seen.add(key);return {a:pair[0],b:pair[1],color}}
 function parseDiagramDocument(text){if(typeof text!=="string"||text.length>MAX_JSON_BYTES)throw new Error("invalid_size");let raw;try{raw=JSON.parse(text)}catch(error){throw new Error("invalid_json")}if(!raw||raw.schemaVersion!==SCHEMA_VERSION)throw new Error("invalid_schema");const tuningPresetId=raw.tuningPresetId;if(!TUNINGS[tuningPresetId])throw new Error("invalid_tuning");const diagramTitle=normalizeDiagramTitle(String(raw.diagramTitle??"")),startFret=Number(raw.startFret);if(!Number.isInteger(startFret)||startFret<0||startFret>MAX_FRET)throw new Error("invalid_start");if(!Array.isArray(raw.markers)||raw.markers.length>MAX_IMPORT_MARKERS)throw new Error("invalid_marker");const seenMarkers=new Set,markers=raw.markers.map(marker=>parseMarker(marker,seenMarkers)),ids=new Set(markers.map(marker=>marker.id));if(!Array.isArray(raw.connections))throw new Error("invalid_connection");const seenConnections=new Set,connections=raw.connections.map(link=>parseConnection(link,ids,seenConnections));return {content:{tuningPresetId,diagramTitle,markers,connections},startFret}}
 function importErrorMessage(error){const code=error&&error.message;return code==="invalid_json"?"Arquivo JSON inválido.":code==="invalid_schema"?"Formato de diagrama não reconhecido.":code==="invalid_tuning"?"Afinação do arquivo não é suportada.":code==="invalid_start"?"Casa inicial do arquivo é inválida.":code==="invalid_marker"?"Marcadores do arquivo são inválidos.":code==="invalid_connection"?"Ligações do arquivo são inválidas.":code==="invalid_size"?"Arquivo grande demais.":"Não foi possível importar o diagrama."}
-function applyImportedDiagram(payload){editor.linkFrom=null;editor.selectedMarkerId=null;editor.activeCustomLabel="";labelDraftFor=null;editor.diagramTitleDraft=null;const imported=cloneContent(payload.content);commitContent(content=>{content.tuningPresetId=imported.tuningPresetId;content.diagramTitle=imported.diagramTitle;content.markers=imported.markers;content.connections=imported.connections},"Diagrama importado.",null);let max=0;imported.markers.forEach(marker=>{const match=/^marker-(\d+)$/.exec(marker.id);if(match)max=Math.max(max,Number(match[1]))});markerSequence=max;setStartFret(payload.startFret,"silent")}
+function applyImportedDiagram(payload,message="Diagrama importado."){editor.linkFrom=null;editor.selectedMarkerId=null;editor.activeCustomLabel="";labelDraftFor=null;editor.diagramTitleDraft=null;const imported=cloneContent(payload.content);commitContent(content=>{content.tuningPresetId=imported.tuningPresetId;content.diagramTitle=imported.diagramTitle;content.markers=imported.markers;content.connections=imported.connections},message,null);let max=0;imported.markers.forEach(marker=>{const match=/^marker-(\d+)$/.exec(marker.id);if(match)max=Math.max(max,Number(match[1]))});markerSequence=max;setStartFret(payload.startFret,"silent")}
+const examples=document.querySelector("#examples"),studies=[];
+// Frets run from the lowest included string to the high E.
+function study(title,rows,root=0){
+  const markers=[];
+  rows.forEach((frets,i)=>frets.forEach(fret=>{
+    const stringIndex=rows.length-1-i;
+    const tonic=(parsePitch(TUNINGS.standard.notes[stringIndex])+fret)%12===root;
+    markers.push({id:"marker-"+(markers.length+1),stringIndex,fret,type:tonic?"filled":"outline",color:null,customLabel:""})
+  }));
+  examples.add(new Option(title));
+  studies.push({
+    startFret:Math.min(...markers.map(m=>m.fret)),
+    content:{diagramTitle:title,tuningPresetId:"standard",markers,connections:[]}
+  })
+}
+[
+ [[0,3],[0,3],[0,2],[0,2],[1,3],[0,3]],
+ [[3,5],[3,5],[2,5],[2,5],[3,5],[3,5]],
+ [[5,8],[5,7],[5,7],[5,7],[5,8],[5,8]],
+ [[8,10],[7,10],[7,10],[7,9],[8,10],[8,10]],
+ [[10,12],[10,12],[10,12],[9,12],[10,13],[10,12]]
+].forEach((rows,i)=>study("CAGED · Forma "+"CAGED"[i]+" · Pentatônica Dó maior",rows));
+for(const minor of [0,1]){
+  const name=minor?"Dó menor":"Dó maior";
+  study(name+" · Tríade fundamental",[[5],[5-minor],[3]]);
+  study(name+" · 1ª inversão",[[9-minor],[8],[8]]);
+  study(name+" · 2ª inversão",[[12],[13],[12-minor]])
+}
+study("Escala de Dó maior",[[7,8,10],[7,8,10],[7,9,10],[7,9,10],[8,10],[7,8,10]]);
+study("Blues de Lá menor",[[5,8],[5,6,7],[5,7],[5,7,8],[4,5,8],[5,8]],9);
+examples.addEventListener("change",()=>{
+  applyImportedDiagram(studies[examples.selectedIndex-1],"Exemplo carregado. Tônicas preenchidas. Desfaça para voltar.");
+  examples.selectedIndex=0
+});
 function importDiagramText(text){try{applyImportedDiagram(parseDiagramDocument(text));return true}catch(error){announce(importErrorMessage(error),true);return false}}
 function importDiagramFromFile(file){if(!file){announce("Nenhum arquivo selecionado.",true);return}const reader=new FileReader();reader.onload=()=>{importDiagramText(String(reader.result??""));refs.importJsonInput.value=""};reader.onerror=()=>{announce("Não foi possível ler o arquivo.",true);refs.importJsonInput.value=""};reader.readAsText(file)}
 function exportedSvgMarkup(){const clone=refs.svg.cloneNode(true);clone.querySelectorAll("[data-editor-layer]").forEach(node=>node.remove());clone.querySelectorAll("[data-fit]").forEach(node=>node.removeAttribute("data-fit"));clone.removeAttribute("role");clone.removeAttribute("aria-labelledby");clone.setAttribute("xmlns",SVG_NS);clone.setAttribute("width",String(GEOMETRY.width));clone.setAttribute("height",String(GEOMETRY.height));return new XMLSerializer().serializeToString(clone)}

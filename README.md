@@ -19,6 +19,20 @@ backend ou serviço externo.
 - Grade semântica operável por teclado e compatível com tecnologias assistivas.
 - Nenhuma requisição de rede durante o uso.
 
+## Estudos no menu Exemplos
+
+Escolha um estudo para abrir um diagrama editável em afinação padrão. Os círculos preenchidos
+indicam as tônicas. Use **Desfazer** para recuperar o conteúdo anterior ou baixe o JSON antes
+de começar se quiser guardar uma cópia.
+
+- **Pentatônica de Dó maior** — toque as formas C, A, G, E e D nessa ordem. Encontre as notas
+  compartilhadas entre formas vizinhas e mude de posição sem interromper a frase.
+- **Tríades de Dó maior e Dó menor** — compare a posição fundamental e as duas inversões nas
+  três cordas agudas. Observe qual nota fica no baixo e como a terça desce uma casa na tríade menor.
+- **Escala de Dó maior** — compare com a forma E da pentatônica e localize Fá e Si.
+- **Blues de Lá menor** — identifique a quinta diminuta, exibida como Ré sustenido na afinação
+  padrão. Toque a sequência Ré, Ré sustenido e Mi.
+
 ## Executar localmente
 
 Não há dependências para instalar nem etapa de build. Na raiz do repositório, inicie um servidor
