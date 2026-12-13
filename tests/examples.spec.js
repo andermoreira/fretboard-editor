@@ -42,3 +42,30 @@ test("exemplos editáveis cabem na janela e respeitam as notas de cada estudo", 
   }
   expect(await b.page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test("intervalos a partir da primeira corda têm sete graus e nenhuma ligação", async ({ fretboard: b }) => {
+  const examples = b.page.getByRole("combobox", { name: "Exemplos" });
+  const label = "Intervalos · Tônica na 1ª corda";
+  await expect(examples.getByRole("option", { name: label })).toHaveCount(1, { timeout: 1500 });
+  await examples.selectOption({ label });
+  const { content } = await b.state();
+  expect(content.connections).toEqual([]);
+  expect(content.markers).toHaveLength(7);
+  const tonic = content.markers.find(m => m.customLabel === "1");
+  expect(tonic).toMatchObject({ stringIndex: 0, color: "--color-marker-green" });
+  expect(content.markers.map(m => [m.stringIndex, m.fret, m.customLabel])).toEqual([
+    [2, 8, "3m"],
+    [1, 6, "4"], [1, 8, "5"], [1, 10, "6"],
+    [0, 6, "7m"], [0, 8, "1"], [0, 10, "2"]
+  ]);
+  for (const marker of content.markers) {
+    expect(marker.type).toBe("filled");
+    if (marker !== tonic) expect(marker.color).toBe("--color-marker-pink");
+  }
+  const json = await b.serializedDiagram();
+  await b.transposeUp.click();
+  expect(await b.markers()).toEqual(content.markers.map(m => ({ ...m, fret: m.fret + 1 })));
+  await b.clear.click();
+  expect(await b.importDiagramDocument(json)).toBe(true);
+  expect(await b.serializedDiagram()).toBe(json);
+});

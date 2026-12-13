@@ -21,8 +21,8 @@ backend ou serviço externo.
 
 ## Estudos no menu Exemplos
 
-Escolha um estudo para abrir um diagrama editável em afinação padrão. Os círculos preenchidos
-indicam as tônicas. Use **Desfazer** para recuperar o conteúdo anterior ou baixe o JSON antes
+Escolha um estudo para abrir um diagrama editável em afinação padrão. Nos estudos com nomes
+de notas, os círculos preenchidos indicam as tônicas. Use **Desfazer** para recuperar o conteúdo anterior ou baixe o JSON antes
 de começar se quiser guardar uma cópia.
 
 - **Pentatônica de Dó maior** — toque as formas C, A, G, E e D nessa ordem. Encontre as notas
@@ -32,6 +32,10 @@ de começar se quiser guardar uma cópia.
 - **Escala de Dó maior** — compare com a forma E da pentatônica e localize Fá e Si.
 - **Blues de Lá menor** — identifique a quinta diminuta, exibida como Ré sustenido na afinação
   padrão. Toque a sequência Ré, Ré sustenido e Mi.
+- **Intervalos · Tônica na 1ª corda** — comece pelo Dó da 8ª casa, em verde. Na mesma corda,
+  encontre a sétima menor (7m) duas casas antes e a segunda (2) duas casas depois. Na segunda
+  corda, toque 4, 5 e 6 nas casas 6, 8 e 10. Na terceira, a 8ª casa dá a terça menor (3m).
+  Transponha a forma para praticar com outra tônica.
 
 ## Executar localmente
 

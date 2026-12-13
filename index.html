@@ -543,12 +543,15 @@ function importErrorMessage(error){const code=error&&error.message;return code==
 function applyImportedDiagram(payload,message="Diagrama importado."){editor.linkFrom=null;editor.selectedMarkerId=null;editor.activeCustomLabel="";labelDraftFor=null;editor.diagramTitleDraft=null;const imported=cloneContent(payload.content);commitContent(content=>{content.tuningPresetId=imported.tuningPresetId;content.diagramTitle=imported.diagramTitle;content.markers=imported.markers;content.connections=imported.connections},message,null);let max=0;imported.markers.forEach(marker=>{const match=/^marker-(\d+)$/.exec(marker.id);if(match)max=Math.max(max,Number(match[1]))});markerSequence=max;setStartFret(payload.startFret,"silent")}
 const examples=document.querySelector("#examples"),studies=[];
 // Frets run from the lowest included string to the high E.
-function study(title,rows,root=0){
+function study(title,rows,root=0,degrees){
   const markers=[];
   rows.forEach((frets,i)=>frets.forEach(fret=>{
     const stringIndex=rows.length-1-i;
     const tonic=(parsePitch(TUNINGS.standard.notes[stringIndex])+fret)%12===root;
-    markers.push({id:"marker-"+(markers.length+1),stringIndex,fret,type:tonic?"filled":"outline",color:null,customLabel:""})
+    markers.push({id:"marker-"+(markers.length+1),stringIndex,fret,
+      type:tonic||degrees?"filled":"outline",
+      color:degrees?(tonic?"--color-marker-green":"--color-marker-pink"):null,
+      customLabel:degrees?.[markers.length]??""})
   }));
   examples.add(new Option(title));
   studies.push({
@@ -571,8 +574,11 @@ for(const minor of [0,1]){
 }
 study("Escala de Dó maior",[[7,8,10],[7,8,10],[7,9,10],[7,9,10],[8,10],[7,8,10]]);
 study("Blues de Lá menor",[[5,8],[5,6,7],[5,7],[5,7,8],[4,5,8],[5,8]],9);
+study("Intervalos · Tônica na 1ª corda",[[8],[6,8,10],[6,8,10]],0,["3m","4","5","6","7m","1","2"]);
 examples.addEventListener("change",()=>{
-  applyImportedDiagram(studies[examples.selectedIndex-1],"Exemplo carregado. Tônicas preenchidas. Desfaça para voltar.");
+  const study=studies[examples.selectedIndex-1];
+  const hint=study.content.markers[0].customLabel?"Tônica em verde.":"Tônicas preenchidas.";
+  applyImportedDiagram(study,"Exemplo carregado. "+hint+" Desfaça para voltar.");
   examples.selectedIndex=0
 });
 function importDiagramText(text){try{applyImportedDiagram(parseDiagramDocument(text));return true}catch(error){announce(importErrorMessage(error),true);return false}}
