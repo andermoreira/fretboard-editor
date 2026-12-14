@@ -17,10 +17,10 @@ Short orientation for coding agents working on this repository.
 ## Hard budget
 
 ```text
-wc -c index.html  →  ≤ 77.824 bytes
+wc -c index.html  →  ≤ 98.304 bytes
 ```
 
-Source of truth: [ADR 007](adr/007-budget-bytes-note-audio.md). Prefer small, surgical edits over refactors that burn the budget.
+Source of truth: [ADR 008](adr/008-budget-estudos.md). Prefer small, surgical edits over refactors that burn the budget.
 
 ## Security and a11y (baseline)
 

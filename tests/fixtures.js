@@ -1,4 +1,4 @@
-const INDEX_HTML_BYTE_BUDGET = 77824;
+const INDEX_HTML_BYTE_BUDGET = 98304;
 
 const base = require("@playwright/test");
 const { FretboardPage } = require("./fretboard-page");

@@ -182,6 +182,41 @@ h1{font-size:26px;letter-spacing:-.055em;margin:0}
 }
 @media(pointer:coarse){.board-canvas{aspect-ratio:12/11}.grid-cell{min-width:var(--control-min);min-height:var(--control-min)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.button:active:not(:disabled){transform:none}}
+#shapes{display:none}
+@media screen{
+  .connected .artboard-pad{container-type:inline-size}
+  @container(max-width:869px){
+    .connected .board-scroll:before{content:attr(data-title);display:grid;align-items:center;position:sticky;left:0;z-index:3;background:white;height:56px;margin-bottom:-56px;padding-inline:8px;font:700 14px/1.25 ui-monospace,monospace;overflow-wrap:anywhere}
+    .connected #shapes{display:flex;gap:6px;margin:0 auto 10px;max-width:440px}
+    #shapes button{flex:1;border-bottom:3px solid var(--shape-color);color:var(--shape-color)}
+  }
+  .study-bar{flex-wrap:wrap;gap:8px}
+  .key{display:flex;align-items:center;gap:8px;color:#615f77;font-weight:600;margin-left:auto}
+  .study-bar select{width:auto;font-size:13px;padding-inline:8px}
+  .guide{margin-inline:6px}
+  .connected .board-scroll{overflow-x:auto}
+  .connected .board-canvas{aspect-ratio:1200/740;min-width:870px;touch-action:auto;cursor:auto}
+  .studying{overflow:hidden}
+  .studying .artboard-panel{position:fixed;inset:0;z-index:15;border:0;border-radius:0;overflow:auto;display:flex;flex-direction:column}
+  .studying .artboard-panel>*{flex-shrink:0}
+  .studying .artboard-pad{width:100%;margin:auto;max-width:1800px}
+  .studying .mobile-quick{display:flex;max-width:350px;margin:0 auto 12px}
+  .studying .strip{margin-top:auto}
+  @media(min-width:768px){
+    .studying .artboard-pad{padding-block:8px;max-width:clamp(660px,calc((100dvh - 290px)*2.72),1800px)}
+    .studying .connected .artboard-pad{max-width:clamp(890px,calc((100dvh - 290px)*1.62),1800px)}
+  }
+  #fullscreen[aria-pressed=true]{color:white;background:var(--color-selection)}
+}
+@media(max-width:680px){
+  .study-bar{display:grid;grid-template-columns:1fr 116px 44px;gap:8px 4px}
+  .key{margin:0;grid-area:2/1}
+  .key select{width:100%;min-width:66px}
+  .study-bar select{padding-inline:3px}
+  .guide{justify-self:end}
+  #notation{grid-area:2/2/3/4;width:100%}
+  .guide{font-size:12px;margin:0}
+}
 @media print{
   @page{size:A4 landscape;margin:10mm}
   .strip,.skip-link,.masthead,.command-bar,.inspector,.board-caption,.status,.panel-header,.hit-grid,.mobile-quick{display:none!important}
@@ -247,17 +282,30 @@ h1{font-size:26px;letter-spacing:-.055em;margin:0}
 
   <div class="workspace">
     <section class="panel artboard-panel" aria-labelledby="artboard-title">
-      <div class="panel-header"><h2 class="panel-title" id="artboard-title">Braço</h2><label class="guide"><input type="checkbox">Mostrar notas</label></div>
+      <div class="panel-header study-bar">
+        <h2 class="panel-title" id="artboard-title">Braço</h2>
+        <label class="key">Tom <select class="control" id="tonic" aria-label="Tonalidade"></select></label>
+        <select class="control" aria-label="Exibição" id="notation">
+          <option value="auto">Automático</option>
+          <option value="notes">Notas</option>
+          <option value="intervals">Intervalos</option>
+        </select>
+        <label class="guide"><input type="checkbox"><span>Mostrar notas</span></label>
+        <button type="button" class="button icon" aria-label="Tela cheia" title="Tela cheia" id="fullscreen" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg>
+        </button>
+      </div>
       <div class="artboard-pad">
         <div class="mobile-quick" aria-label="Ferramentas rápidas">
           <button class="tool-bar-button mode-button" type="button" data-tool="marker" aria-pressed="true"><span aria-hidden="true">●</span>Marcar</button>
           <button class="tool-bar-button mode-button" type="button" data-tool="connect" aria-pressed="false"><span aria-hidden="true">╱</span>Ligar</button>
           <div class="mobile-swatch" id="mobile-color-swatch" aria-hidden="true"></div>
         </div>
-        <div class="board-canvas" id="board-canvas">
+        <div id="shapes" role="group" aria-label="Formas CAGED"></div>
+        <div class="board-scroll"><div class="board-canvas" id="board-canvas">
           <svg id="fretboard-svg" viewBox="0 0 1200 440" role="img" aria-labelledby="svg-title svg-description"></svg>
           <div class="hit-grid" id="fretboard-grid" role="grid" aria-label="Posições do braço. Arraste horizontalmente para mover a janela de casas; setas e Enter ou Espaço para navegar."></div>
-        </div>
+        </div></div>
         <div class="board-caption"><span id="board-caption-primary">Corda 1 no topo · corda 6 na base</span><span id="board-hint">Arraste horizontalmente para mover a janela · nota pela afinação</span></div>
       </div>
       <div class="strip">
@@ -352,6 +400,46 @@ const refs={
   mobileSwatch:document.querySelector("#mobile-color-swatch")
 };
 const cv=refs.grid.parentElement;
+const tonic=document.querySelector("#tonic"),notation=document.querySelector("#notation");
+const full=document.querySelector("#fullscreen"),panel=full.closest("section");
+const intervals=["1","2m","2","3m","3","4","♭5","5","6m","6","7m","7"];
+const keyNames=["Dó","Dó#","Ré","Ré#","Mi","Fá","Fá#","Sol","Sol#","Lá","Lá#","Si"];
+keyNames.forEach((name,i)=>tonic.add(new Option(name,String(i))));
+notation.addEventListener("change",render);
+tonic.addEventListener("change",()=>{
+  const target=Number(tonic.value),current=history.present.root??0;
+  if(target===current)return;
+  const moves=[target-current,target-current+12,target-current-12].sort((a,b)=>Math.abs(a)-Math.abs(b));
+  const delta=moves.find(d=>history.present.markers.every(m=>m.fret+d>=0&&m.fret+d<=MAX_FRET));
+  if(delta===undefined){
+    tonic.value=String(current);
+    announce("A forma não cabe nas 24 casas nessa tonalidade.",true);
+    return
+  }
+  transposeShape(delta,true)
+});
+
+function studyScreen(active){
+  document.body.classList.toggle("studying",active);
+  full.setAttribute("aria-pressed",String(active));
+  full.title=active?"Sair da tela cheia (Esc)":"Tela cheia";
+  full.setAttribute("aria-label",full.title);
+  document.querySelectorAll(".masthead,.command-bar,.inspector,.skip-link").forEach(el=>el.inert=active);
+  if(!active)full.focus()
+}
+function exitStudy(){
+  studyScreen(false);
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>announce("Use Esc para sair da tela cheia."))
+}
+full.addEventListener("click",()=>{
+  if(document.body.classList.contains("studying"))return exitStudy();
+  studyScreen(true);
+  if(document.fullscreenEnabled&&panel.requestFullscreen)
+    panel.requestFullscreen().catch(()=>announce("Modo ampliado nesta janela."))
+});
+document.addEventListener("fullscreenchange",()=>{
+  if(!document.fullscreenElement&&document.body.classList.contains("studying"))studyScreen(false)
+});
 
 const editor={startFret:0,visibleFrets:compactMedia.matches?6:12,selectedMarkerId:null,activeMarkerType:"filled",activeMarkerColor:null,activeConnectionColor:null,activeTool:"marker",linkFrom:null,activeCustomLabel:"",diagramTitleDraft:null,focusedPosition:{stringIndex:0,fret:0}};
 const history={past:[],present:{tuningPresetId:"standard",diagramTitle:DEFAULT_DIAGRAM_TITLE,markers:[],connections:[]},future:[]};
@@ -362,7 +450,10 @@ let labelDraftFor=null;
 let pan=null,skip=0;
 
 
-function cloneContent(content){return {tuningPresetId:content.tuningPresetId,diagramTitle:content.diagramTitle??DEFAULT_DIAGRAM_TITLE,markers:content.markers.map(marker=>({...marker})),connections:content.connections.map(link=>({...link}))}}
+function studyFields(content){
+  return {...(content.root!=null?{root:content.root}:{}),...(content.connected?{connected:true}:{})}
+}
+function cloneContent(content){return {tuningPresetId:content.tuningPresetId,diagramTitle:content.diagramTitle??DEFAULT_DIAGRAM_TITLE,markers:content.markers.map(marker=>({...marker})),connections:content.connections.map(link=>({...link})),...studyFields(content)}}
 function displayedDiagramTitle(){return editor.diagramTitleDraft??history.present.diagramTitle??DEFAULT_DIAGRAM_TITLE}
 function markerAt(stringIndex,fret,content=history.present){return content.markers.find(marker=>marker.stringIndex===stringIndex&&marker.fret===fret)||null}
 function markerById(id,content=history.present){return content.markers.find(marker=>marker.id===id)||null}
@@ -386,18 +477,45 @@ function normalizeLabel(value){return Array.from(value.replace(/[\u0000-\u001f\u
 function normalizeDiagramTitle(value){const clean=Array.from(value.replace(/[\u0000-\u001f\u007f]/g,"").replace(/\s+/g," ").trim()).slice(0,40).join("");return clean||DEFAULT_DIAGRAM_TITLE}
 function normalizeType(type,fret){return fret===0&&type==="filled"?"outline":type}
 function normalizeTypeAfterTranspose(type,fret){return type==="muted"&&fret>0?"filled":normalizeType(type,fret)}
-function transposeShape(delta){
-  const markers=history.present.markers;if(!markers.length)return;
+function transposeShape(delta,changeKey=false){
+  const markers=history.present.markers;if(!markers.length&&!changeKey)return;
   if(markers.some(marker=>{const next=marker.fret+delta;return next<0||next>MAX_FRET})){announce(delta>0?"Não é possível avançar: algum marcador sairia da casa 24.":"Não é possível recuar: algum marcador sairia do nut.",true);return}
   const selectedId=editor.selectedMarkerId;editor.linkFrom=null;
-  commitContent(content=>{content.markers.forEach(marker=>{marker.fret+=delta;marker.type=normalizeTypeAfterTranspose(marker.type,marker.fret)})},delta>0?"Forma transposta uma casa para cima.":"Forma transposta uma casa para baixo.",selectedId)
+  commitContent(content=>{
+    const previous=content.root??0;
+    content.root=(previous+delta+24)%12;
+    const study=studies.find(s=>titleInKey(s,previous)===content.diagramTitle);
+    if(study)content.diagramTitle=titleInKey(study,content.root);
+    content.markers.forEach(marker=>{
+      marker.fret+=delta;
+      marker.type=normalizeTypeAfterTranspose(marker.type,marker.fret)
+    })
+  },changeKey?"Tonalidade alterada para "+tonic.selectedOptions[0].text+".":delta>0?"Forma transposta uma casa para cima.":"Forma transposta uma casa para baixo.",selectedId);
+  if(changeKey)revealShape()
+}
+function revealShape(){
+  if(!hiddenMarkers().length)return false;
+  return setStartFret(Math.min(...history.present.markers.map(m=>m.fret)),"silent")
+}
+function renderHistory(current){
+  const target=history.present;
+  if(current.connected&&!target.connected)syncBoard();
+  if(!target.connected&&(current.connected||current.root!==target.root)&&revealShape())return;
+  render()
 }
 function parsePitch(value){const match=/^([A-G])([#b]?)(-?\d)$/.exec(value);if(!match)throw new Error("Nota de afinação inválida");const base={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[match[1]];const accidental=match[2]==="#"?1:match[2]==="b"?-1:0;return (Number(match[3])+1)*12+base+accidental}
 function noteAt(stringIndex,fret){const tuning=currentTuning();const pitch=parsePitch(tuning.notes[stringIndex])+fret;const notes=tuning.accidentalStyle==="flat"?FLAT_NOTES:SHARP_NOTES;return {pitchClass:notes[((pitch%12)+12)%12],octave:Math.floor(pitch/12)-1}}
 
 function spokenNote(note){const base=NOTE_NAMES[note.pitchClass[0]];const accidental=note.pitchClass.includes("#")?" sustenido":note.pitchClass.includes("b")?" bemol":"";return `${base}${accidental} ${note.octave}`}
-function displayLabel(marker){return marker.customLabel||noteAt(marker.stringIndex,marker.fret).pitchClass}
-function positionLabel(stringIndex,fret){const note=noteAt(stringIndex,fret);const occupancy=markerAt(stringIndex,fret);const position=fret===0?"corda solta":`casa ${fret}`;const state=occupancy?`marcador ${TYPE_NAMES[occupancy.type]}${occupancy.customLabel?`, rótulo ${occupancy.customLabel}`:""}`:"vazia";return `Corda ${stringIndex+1}, ${position}, nota ${spokenNote(note)}, ${state}`}
+function pitchLabel(stringIndex,fret){
+  if(notation.value!=="intervals")return noteAt(stringIndex,fret).pitchClass;
+  const pitch=parsePitch(currentTuning().notes[stringIndex])+fret;
+  return intervals[(pitch+12-(history.present.root??0))%12]
+}
+function displayLabel(marker){
+  return notation.value==="auto"&&marker.customLabel||pitchLabel(marker.stringIndex,marker.fret)
+}
+function positionLabel(stringIndex,fret){const note=noteAt(stringIndex,fret);const occupancy=markerAt(stringIndex,fret);const position=fret===0?"corda solta":`casa ${fret}`;const state=occupancy?`marcador ${TYPE_NAMES[occupancy.type]}${occupancy.customLabel?`, rótulo ${occupancy.customLabel}`:""}`:"vazia";return `Corda ${stringIndex+1}, ${position}, nota ${spokenNote(note)}${notation.value==="intervals"?", intervalo "+pitchLabel(stringIndex,fret):""}, ${state}`}
 function announce(message,isError=false){statusSequence+=1;refs.status.textContent=`${message}${statusSequence%2?"":" "}`;refs.status.style.color=isError?"var(--color-error)":"var(--color-success)";refs.status.classList.add("visible");window.clearTimeout(statusTimer);statusTimer=window.setTimeout(()=>refs.status.classList.remove("visible"),4000)}
 function keepSelectionValid(){if(editor.selectedMarkerId&&!selectedMarker())editor.selectedMarkerId=null;if(editor.linkFrom&&!markerById(editor.linkFrom))editor.linkFrom=null}
 function commitContent(mutator,message,preferredSelection){
@@ -407,8 +525,8 @@ function commitContent(mutator,message,preferredSelection){
   history.past.push(previous);if(history.past.length>HISTORY_LIMIT)history.past.shift();history.present=next;history.future=[];
   editor.selectedMarkerId=preferredSelection===undefined?editor.selectedMarkerId:preferredSelection;keepSelectionValid();render();announce(message);return true
 }
-function undo(){if(!history.past.length){announce("Nada para desfazer.",true);return}labelDraftFor=null;editor.diagramTitleDraft=null;const current=cloneContent(history.present);const target=history.past.pop();history.future.unshift(current);if(history.future.length>HISTORY_LIMIT)history.future.pop();history.present=target;const restored=target.markers.filter(marker=>!current.markers.some(item=>item.id===marker.id));editor.selectedMarkerId=restored.length===1?restored[0].id:null;render();announce("Ação desfeita.")}
-function redo(){if(!history.future.length){announce("Nada para refazer.",true);return}labelDraftFor=null;editor.diagramTitleDraft=null;const current=cloneContent(history.present);const target=history.future.shift();history.past.push(current);if(history.past.length>HISTORY_LIMIT)history.past.shift();history.present=target;const added=target.markers.filter(marker=>!current.markers.some(item=>item.id===marker.id));editor.selectedMarkerId=added.length===1?added[0].id:null;render();announce("Ação refeita.")}
+function undo(){if(!history.past.length){announce("Nada para desfazer.",true);return}labelDraftFor=null;editor.diagramTitleDraft=null;const current=cloneContent(history.present);const target=history.past.pop();history.future.unshift(current);if(history.future.length>HISTORY_LIMIT)history.future.pop();history.present=target;const restored=target.markers.filter(marker=>!current.markers.some(item=>item.id===marker.id));editor.selectedMarkerId=restored.length===1?restored[0].id:null;renderHistory(current);announce("Ação desfeita.")}
+function redo(){if(!history.future.length){announce("Nada para refazer.",true);return}labelDraftFor=null;editor.diagramTitleDraft=null;const current=cloneContent(history.present);const target=history.future.shift();history.past.push(current);if(history.past.length>HISTORY_LIMIT)history.past.shift();history.present=target;const added=target.markers.filter(marker=>!current.markers.some(item=>item.id===marker.id));editor.selectedMarkerId=added.length===1?added[0].id:null;renderHistory(current);announce("Ação refeita.")}
 
 function syncToolBarButtons(){document.querySelectorAll(".tool-bar-button").forEach(button=>{if(button.dataset.tool)button.setAttribute("aria-pressed",String(editor.activeTool===button.dataset.tool));else if(button.dataset.type)button.setAttribute("aria-pressed",String(editor.activeTool==="marker"&&button.dataset.type===editor.activeMarkerType))})}
 function setActiveType(type){editor.activeMarkerType=type;syncToolBarButtons();renderPreview(selectedMarker())}
@@ -437,7 +555,7 @@ function activatePosition(stringIndex,fret){
 function editSelected(patch,message){const marker=selectedMarker();if(!marker){announce("Selecione um marcador antes de editar.",true);return}if(patch.type==="muted"&&marker.fret!==0){announce(MUTED_ONLY_AT_NUT,true);return}const safe=patch.type?{...patch,type:normalizeType(patch.type,marker.fret)}:patch;commitContent(content=>{const target=content.markers.find(item=>item.id===marker.id);Object.assign(target,safe)},message,marker.id)}
 function removeSelected(){const marker=selectedMarker();if(!marker){announce("Nenhum marcador selecionado.",true);return}const id=marker.id;commitContent(content=>{content.markers=content.markers.filter(item=>item.id!==id);content.connections=content.connections.filter(link=>link.a!==id&&link.b!==id)},"Marcador removido. Use Desfazer para restaurar.",null);if(editor.linkFrom===id)editor.linkFrom=null}
 function deselect(){if(!editor.selectedMarkerId&&!editor.linkFrom)return;editor.selectedMarkerId=null;editor.linkFrom=null;editor.activeCustomLabel="";labelDraftFor=null;render();announce("Seleção cancelada.")}
-function clearDiagram(){if(!history.present.markers.length&&!history.present.connections.length)return;commitContent(content=>{content.markers=[];content.connections=[]},"Diagrama limpo. Use Desfazer para restaurar.",null);editor.linkFrom=null}
+function clearDiagram(){if(!history.present.markers.length&&!history.present.connections.length)return;commitContent(content=>{content.markers=[];content.connections=[];delete content.connected},"Diagrama limpo. Use Desfazer para restaurar.",null);editor.linkFrom=null}
 function setStartFret(value,source="control"){
   const raw=String(value).trim();const parsed=Number(raw);if(raw===""||!Number.isInteger(parsed)||parsed<0||parsed>MAX_FRET){refs.start.value=String(editor.startFret);refs.startError.textContent="Informe uma casa inteira entre 0 e 24.";refs.start.setAttribute("aria-invalid","true");announce("Casa inicial inválida. O último valor válido foi mantido.",true);return false}
   const clamped=Math.min(parsed,maxStartFret());
@@ -462,6 +580,7 @@ function positionX(geo,fret){if(fret===0)return geo.nut?geo.nutX+geo.nutWidth/2:
 
 function renderSvg(){
   const colors=palette();const geo=geometry();const fontScale=editor.visibleFrets===6?3.1:GEOMETRY.height>440?1.6:1;const title=displayedDiagramTitle();const titleBudget=GEOMETRY.width-GEOMETRY.left-GEOMETRY.right-(geo.nut?0:148*fontScale);const root=document.createDocumentFragment();
+  if(history.present.connected)cv.parentElement.dataset.title=title;
   refs.svg.setAttribute("viewBox",`0 0 ${GEOMETRY.width} ${GEOMETRY.height}`);
   append(root,"title",{id:"svg-title"},title);append(root,"desc",{id:"svg-description"},`Violão ou guitarra de seis cordas, afinação ${currentTuning().name}, casas ${geo.frets[0]} a ${geo.frets.at(-1)}${geo.nut?", a partir do nut":`, ${editor.startFret}ª posição`}.`);
   append(root,"rect",{width:GEOMETRY.width,height:GEOMETRY.height,fill:colors.artboard});
@@ -482,6 +601,7 @@ function renderSvg(){
     if(editor.visibleFrets!==6)append(root,"text",{x:GEOMETRY.left,y:y+4,fill:colors.ink,"font-size":10*fontScale,"font-family":"ui-monospace, monospace"},String(stringIndex+1).padStart(2,"0"));
     append(root,"line",{x1:geo.nutX,y1:y,x2:geo.fretStart+geo.gridWidth,y2:y,stroke:colors.string,"stroke-width":1+stringIndex*.45});
   }
+  if(history.present.connected)drawShapes(root,geo);
   const connectionLayer=append(root,"g",{"data-diagram-layer":"connections"});drawConnections(connectionLayer,geo,colors);
   const markerLayer=append(root,"g",{"data-diagram-layer":"markers"});
   history.present.markers.forEach(marker=>{
@@ -499,7 +619,7 @@ function fitMarkerLabels(){refs.svg.querySelectorAll("[data-fit]").forEach(node=
 
 function renderGrid(){
   const geo=geometry();const focusedKey=`${editor.focusedPosition.stringIndex}:${editor.focusedPosition.fret}`;const fragment=document.createDocumentFragment();
-  for(let stringIndex=0;stringIndex<6;stringIndex+=1){const row=document.createElement("div");row.className="grid-row";row.setAttribute("role","row");visiblePositions().forEach(fret=>{const button=document.createElement("button");button.type="button";button.className="grid-cell";button.setAttribute("role","gridcell");button.dataset.stringIndex=String(stringIndex);button.dataset.fret=String(fret);button.setAttribute("aria-label",positionLabel(stringIndex,fret));const marker=markerAt(stringIndex,fret);if(!marker){const guide=document.createElement("span");guide.textContent=noteAt(stringIndex,fret).pitchClass;button.append(guide)}button.setAttribute("aria-selected",String(Boolean(marker&&marker.id===editor.selectedMarkerId)));button.tabIndex=`${stringIndex}:${fret}`===focusedKey?0:-1;const x=positionX(geo,fret);const width=fret===0?geo.nutWidth:geo.fretWidth;const height=Math.max(44,geo.rowGap*.82);button.style.left=`${x/GEOMETRY.width*100}%`;button.style.top=`${geo.stringY(stringIndex)/GEOMETRY.height*100}%`;button.style.width=`${width/GEOMETRY.width*100}%`;button.style.height=`${height/GEOMETRY.height*100}%`;button.addEventListener("click",()=>{if(skip){skip=0;return}activatePosition(stringIndex,fret)});button.addEventListener("focus",()=>{editor.focusedPosition={stringIndex,fret};renderSvg()});button.addEventListener("keydown",handleGridKey);row.append(button)});fragment.append(row)}
+  for(let stringIndex=0;stringIndex<6;stringIndex+=1){const row=document.createElement("div");row.className="grid-row";row.setAttribute("role","row");visiblePositions().forEach(fret=>{const button=document.createElement("button");button.type="button";button.className="grid-cell";button.setAttribute("role","gridcell");button.dataset.stringIndex=String(stringIndex);button.dataset.fret=String(fret);button.setAttribute("aria-label",positionLabel(stringIndex,fret));const marker=markerAt(stringIndex,fret);if(!marker){const guide=document.createElement("span");guide.textContent=pitchLabel(stringIndex,fret);button.append(guide)}button.setAttribute("aria-selected",String(Boolean(marker&&marker.id===editor.selectedMarkerId)));button.tabIndex=`${stringIndex}:${fret}`===focusedKey?0:-1;const x=positionX(geo,fret);const width=fret===0?geo.nutWidth:geo.fretWidth;const height=Math.max(44,geo.rowGap*.82);button.style.left=`${x/GEOMETRY.width*100}%`;button.style.top=`${geo.stringY(stringIndex)/GEOMETRY.height*100}%`;button.style.width=`${width/GEOMETRY.width*100}%`;button.style.height=`${height/GEOMETRY.height*100}%`;button.addEventListener("click",()=>{if(skip){skip=0;return}activatePosition(stringIndex,fret)});button.addEventListener("focus",()=>{editor.focusedPosition={stringIndex,fret};renderSvg()});button.addEventListener("keydown",handleGridKey);row.append(button)});fragment.append(row)}
   refs.grid.replaceChildren(fragment)
 }
 function handleGridKey(event){const stringIndex=Number(event.currentTarget.dataset.stringIndex);const fret=Number(event.currentTarget.dataset.fret);const columns=visiblePositions();let row=stringIndex;let column=columns.indexOf(fret);if(event.key==="ArrowLeft")column=Math.max(0,column-1);else if(event.key==="ArrowRight")column=Math.min(columns.length-1,column+1);else if(event.key==="ArrowUp")row=Math.max(0,row-1);else if(event.key==="ArrowDown")row=Math.min(5,row+1);else if(event.key==="Home")column=0;else if(event.key==="End")column=columns.length-1;else return;event.preventDefault();const target=refs.grid.querySelector(`[data-string-index="${row}"][data-fret="${columns[column]}"]`);if(target){editor.focusedPosition={stringIndex:row,fret:columns[column]};target.focus()}}
@@ -510,15 +630,34 @@ function renderConnectionList(marker){const links=marker?connectionsForMarker(ma
 function renderWindowMap(){const fragment=document.createDocumentFragment();for(let fret=0;fret<=MAX_FRET;fret+=1){const button=document.createElement("button");button.type="button";button.className="window-tick";button.dataset.fret=String(fret);button.setAttribute("aria-pressed",String(fretInWindow(fret)));button.setAttribute("aria-label",fret===0?"Nut":`Casa ${fret}`);button.title=fret===0?"Nut":String(fret);button.addEventListener("click",()=>setStartFret(fret));fragment.append(button)}refs.windowMap.replaceChildren(fragment)}
 function renderPreview(marker){if(editor.activeTool==="connect"){const source=editor.linkFrom&&markerById(editor.linkFrom),position=source?markerCoordinate(source):"—";refs.badge.dataset.type="step";refs.badge.dataset.long="false";refs.badge.textContent=source?"2":"1";refs.kicker.textContent="Ligação ativa";refs.selectionName.textContent=source?"2 de 2 · escolha o destino":"1 de 2 · selecione a origem";refs.coordinate.textContent=position;return}const type=marker?.type||editor.activeMarkerType,colors=palette(),color=resolveMarkerColor({color:marker?marker.color:editor.activeMarkerColor},colors),shown=type==="muted"?"×":marker?displayLabel(marker):editor.activeCustomLabel||"?";refs.badge.dataset.type=type;refs.badge.dataset.long=String(shown.length>3);refs.badge.style.cssText=`--preview-color:${color};--preview-ink:${markerLabelFill(color,type,colors)}`;refs.badge.textContent=shown;refs.kicker.textContent=marker?"Editando marcador":"Próximo marcador";refs.selectionName.textContent=marker?`Corda ${marker.stringIndex+1} · ${marker.fret?`casa ${marker.fret}`:"nut"} · nota ${noteAt(marker.stringIndex,marker.fret).pitchClass}`:"Clique em uma posição";refs.coordinate.textContent=marker?markerCoordinate(marker):"—"}
 function renderInspector(){
+  tonic.value=String(history.present.root??0);
+  document.querySelector(".guide span").textContent=notation.value==="intervals"?"Ver intervalos":"Mostrar notas";
   const marker=selectedMarker(),linking=editor.activeTool==="connect",hasMarkers=history.present.markers.length,hasContent=hasMarkers||history.present.connections.length;refs.remove.disabled=!marker||linking;refs.remove.hidden=linking;refs.deselect.disabled=linking?!editor.linkFrom:!marker;refs.deselect.textContent=linking?"Cancelar ligação":"Desmarcar";refs.actions.hidden=linking?!editor.linkFrom:!marker;refs.actions.dataset.single=String(linking);refs.markerFields.hidden=linking;refs.labelField.hidden=linking;refs.clear.disabled=!hasContent;refs.undo.disabled=!history.past.length;refs.redo.disabled=!history.future.length;refs.transposeDown.disabled=!hasMarkers;refs.transposeUp.disabled=!hasMarkers;refs.previous.disabled=editor.startFret===0;refs.next.disabled=editor.startFret>=maxStartFret();
   if(marker&&!linking){editor.activeMarkerType=marker.type;editor.activeMarkerColor=marker.color??null;syncToolBarButtons();syncColorSwatches(editor.activeMarkerColor);editor.activeCustomLabel=marker.customLabel;mirrorLabel(marker.customLabel)}else{syncToolBarButtons();syncColorSwatches(linking?editor.activeConnectionColor:editor.activeMarkerColor);mirrorLabel(editor.activeCustomLabel)}
   renderPreview(marker);renderConnectionList(linking?null:marker);
   const frets=visibleFretNumbers();refs.readout.textContent=frets.length?`${nutVisible()?"NUT + ":""}${String(frets[0]).padStart(2,"0")}—${String(frets.at(-1)).padStart(2,"0")}`:"NUT";refs.tuning.value=history.present.tuningPresetId;syncMobileSwatch();
-  const notice=offscreenNotice();refs.hint.textContent=notice||"Arraste horizontalmente para mover a janela · nota pela afinação";refs.hint.classList.toggle("offscreen",Boolean(notice));mirrorDiagramTitle(displayedDiagramTitle())
+  const notice=offscreenNotice();
+  const hint=history.present.connected?"As faixas indicam as casas de cada forma CAGED.":notation.value==="intervals"?"Intervalos relativos a "+keyNames[history.present.root??0]:"Arraste horizontalmente para mover a janela · nota pela afinação";
+  refs.hint.textContent=notice||hint;refs.hint.classList.toggle("offscreen",Boolean(notice));mirrorDiagramTitle(displayedDiagramTitle())
 }
-function render(){const restoreGridFocus=document.activeElement?.classList.contains("grid-cell");keepSelectionValid();renderSvg();renderGrid();renderWindowMap();renderInspector();if(restoreGridFocus){const {stringIndex,fret}=editor.focusedPosition;refs.grid.querySelector(`[data-string-index="${stringIndex}"][data-fret="${fret}"]`)?.focus({preventScroll:true})}}
+function syncBoard(){
+  const wide=!!history.present.connected;
+  const count=wide?14:compactMedia.matches?6:12;
+  const changed=count!==editor.visibleFrets;
+  editor.visibleFrets=count;
+  panel.classList.toggle("connected",wide);
+  Object.assign(GEOMETRY,wide?{height:740,left:20,labelWidth:94,nutWidth:66,right:24,top:180,bottom:560}:compactMedia.matches||touchMedia.matches?expandedGeometry:desktopGeometry);
+  if(changed||wide&&editor.lastRoot!==history.present.root){
+    const start=wide?history.present.root:Math.min(editor.startFret,maxStartFret());
+    refs.start.value=String(editor.startFret=start);
+    if(!fretInWindow(editor.focusedPosition.fret))editor.focusedPosition={...editor.focusedPosition,fret:start};
+    cv.parentElement.scrollLeft=0
+  }
+  editor.lastRoot=history.present.root
+}
+function render(){syncBoard();const restoreGridFocus=document.activeElement?.classList.contains("grid-cell");keepSelectionValid();renderSvg();renderGrid();renderWindowMap();renderInspector();if(restoreGridFocus){const {stringIndex,fret}=editor.focusedPosition;refs.grid.querySelector(`[data-string-index="${stringIndex}"][data-fret="${fret}"]`)?.focus({preventScroll:true})}}
 
-cv.addEventListener("pointerdown",e=>{if(e.button!==0)return;pan={id:e.pointerId,x0:e.clientX,y0:e.clientY,s:editor.startFret,a:0}});
+cv.addEventListener("pointerdown",e=>{if(e.button!==0||cv.parentElement.scrollWidth>cv.parentElement.clientWidth)return;pan={id:e.pointerId,x0:e.clientX,y0:e.clientY,s:editor.startFret,a:0}});
 cv.addEventListener("pointermove",e=>{if(!pan||pan.id!==e.pointerId)return;const dx=e.clientX-pan.x0,dy=e.clientY-pan.y0;if(!pan.a){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dy)>Math.abs(dx)){pan=null;return}pan.a=1;cv.classList.add("is-panning");cv.setPointerCapture(e.pointerId);e.preventDefault()}const r=cv.getBoundingClientRect(),fp=geometry().fretWidth/GEOMETRY.width*r.width||1,n=Math.min(maxStartFret(),Math.max(0,pan.s+Math.round(-dx/fp)));if(n!==editor.startFret)setStartFret(n,"silent")});
 cv.addEventListener("pointerup",endPan);cv.addEventListener("pointercancel",endPan);
 refs.tuning.addEventListener("change",event=>{const id=event.target.value;if(!TUNINGS[id]){announce("Afinação inválida. Nenhuma alteração foi aplicada.",true);refs.tuning.value=history.present.tuningPresetId;return}commitContent(content=>{content.tuningPresetId=id},`Afinação alterada para ${TUNINGS[id].name}.`,editor.selectedMarkerId)});
@@ -531,17 +670,32 @@ refs.diagramTitle.addEventListener("focus",()=>{editor.diagramTitleDraft=history
 refs.diagramTitle.addEventListener("input",event=>{const clean=normalizeDiagramTitle(event.target.value);editor.diagramTitleDraft=clean;if(event.target.value!==clean)event.target.value=clean;renderSvg()});
 refs.diagramTitle.addEventListener("blur",()=>{const clean=editor.diagramTitleDraft??normalizeDiagramTitle(refs.diagramTitle.value);const previous=history.present.diagramTitle;editor.diagramTitleDraft=null;if(clean===previous){mirrorDiagramTitle(previous);return}commitContent(content=>{content.diagramTitle=clean},clean===DEFAULT_DIAGRAM_TITLE?"Título restaurado ao padrão.":`Título alterado para ${clean}.`)});
 
-document.addEventListener("keydown",event=>{const editable=event.target instanceof HTMLInputElement||event.target instanceof HTMLSelectElement;if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="z"){event.preventDefault();event.shiftKey?redo():undo();return}if(editable)return;if(event.key==="Escape"){event.preventDefault();deselect()}else if((event.key==="Delete"||event.key==="Backspace")&&selectedMarker()){event.preventDefault();removeSelected()}});
-function updateResponsiveGeometry(){editor.visibleFrets=compactMedia.matches?6:12;Object.assign(GEOMETRY,compactMedia.matches||touchMedia.matches?expandedGeometry:desktopGeometry);setStartFret(editor.startFret,"silent")}
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&document.body.classList.contains("studying")){
+    event.preventDefault();exitStudy();return
+  }
+  const editable=event.target instanceof HTMLInputElement||event.target instanceof HTMLSelectElement;if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==="z"){event.preventDefault();event.shiftKey?redo():undo();return}if(editable)return;if(event.key==="Escape"){event.preventDefault();deselect()}else if((event.key==="Delete"||event.key==="Backspace")&&selectedMarker()){event.preventDefault();removeSelected()}});
+function updateResponsiveGeometry(){syncBoard();setStartFret(editor.startFret,"silent")}
 compactMedia.addEventListener("change",updateResponsiveGeometry);touchMedia.addEventListener("change",updateResponsiveGeometry);
 
-function serializeDiagram(){return JSON.stringify({schemaVersion:SCHEMA_VERSION,tuningPresetId:history.present.tuningPresetId,diagramTitle:history.present.diagramTitle,startFret:editor.startFret,markers:history.present.markers,connections:history.present.connections})}
+function serializeDiagram(){return JSON.stringify({schemaVersion:SCHEMA_VERSION,...studyFields(history.present),tuningPresetId:history.present.tuningPresetId,diagramTitle:history.present.diagramTitle,startFret:editor.startFret,markers:history.present.markers,connections:history.present.connections})}
 function parseMarker(raw,seen){if(!raw||typeof raw!=="object")throw new Error("invalid_marker");const id=typeof raw.id==="string"&&raw.id?raw.id:null;if(!id)throw new Error("invalid_marker");const stringIndex=raw.stringIndex,fret=raw.fret;if(!Number.isInteger(stringIndex)||stringIndex<0||stringIndex>5||!Number.isInteger(fret)||fret<0||fret>MAX_FRET)throw new Error("invalid_marker");const type=raw.type;if(!MARKER_TYPES.has(type)||type==="muted"&&fret!==0)throw new Error("invalid_marker");const color=raw.color===null?null:raw.color;if(!isMarkerColor(color))throw new Error("invalid_marker");const key=`${stringIndex}:${fret}`;if(seen.has(key))throw new Error("invalid_marker");seen.add(key);return {id,stringIndex,fret,type:normalizeType(type,fret),color,customLabel:normalizeLabel(String(raw.customLabel??""))}}
 function parseConnection(raw,ids,seen){if(!raw||typeof raw!=="object")throw new Error("invalid_connection");const a=typeof raw.a==="string"?raw.a:null,b=typeof raw.b==="string"?raw.b:null;if(!a||!b||a===b||!ids.has(a)||!ids.has(b))throw new Error("invalid_connection");const color=raw.color===null?null:raw.color;if(!isMarkerColor(color))throw new Error("invalid_connection");const pair=normalizeConnectionPair(a,b),key=connectionKey(pair[0],pair[1]);if(seen.has(key))throw new Error("invalid_connection");seen.add(key);return {a:pair[0],b:pair[1],color}}
-function parseDiagramDocument(text){if(typeof text!=="string"||text.length>MAX_JSON_BYTES)throw new Error("invalid_size");let raw;try{raw=JSON.parse(text)}catch(error){throw new Error("invalid_json")}if(!raw||raw.schemaVersion!==SCHEMA_VERSION)throw new Error("invalid_schema");const tuningPresetId=raw.tuningPresetId;if(!TUNINGS[tuningPresetId])throw new Error("invalid_tuning");const diagramTitle=normalizeDiagramTitle(String(raw.diagramTitle??"")),startFret=Number(raw.startFret);if(!Number.isInteger(startFret)||startFret<0||startFret>MAX_FRET)throw new Error("invalid_start");if(!Array.isArray(raw.markers)||raw.markers.length>MAX_IMPORT_MARKERS)throw new Error("invalid_marker");const seenMarkers=new Set,markers=raw.markers.map(marker=>parseMarker(marker,seenMarkers)),ids=new Set(markers.map(marker=>marker.id));if(!Array.isArray(raw.connections))throw new Error("invalid_connection");const seenConnections=new Set,connections=raw.connections.map(link=>parseConnection(link,ids,seenConnections));return {content:{tuningPresetId,diagramTitle,markers,connections},startFret}}
+function parseDiagramDocument(text){if(typeof text!=="string"||text.length>MAX_JSON_BYTES)throw new Error("invalid_size");let raw;try{raw=JSON.parse(text)}catch(error){throw new Error("invalid_json")}if(!raw||raw.schemaVersion!==SCHEMA_VERSION)throw new Error("invalid_schema");const tuningPresetId=raw.tuningPresetId;if(!TUNINGS[tuningPresetId])throw new Error("invalid_tuning");const diagramTitle=normalizeDiagramTitle(String(raw.diagramTitle??"")),startFret=Number(raw.startFret);if(!Number.isInteger(startFret)||startFret<0||startFret>MAX_FRET)throw new Error("invalid_start");if(!Array.isArray(raw.markers)||raw.markers.length>MAX_IMPORT_MARKERS)throw new Error("invalid_marker");const seenMarkers=new Set,markers=raw.markers.map(marker=>parseMarker(marker,seenMarkers)),ids=new Set(markers.map(marker=>marker.id));if(!Array.isArray(raw.connections))throw new Error("invalid_connection");const seenConnections=new Set,connections=raw.connections.map(link=>parseConnection(link,ids,seenConnections));if(raw.root!==undefined&&(!Number.isInteger(raw.root)||raw.root<0||raw.root>11)||raw.connected!==undefined&&(typeof raw.connected!=="boolean"||raw.root===undefined))throw new Error("invalid_schema");
+  return {content:{...studyFields(raw),tuningPresetId,diagramTitle,markers,connections},startFret}}
 function importErrorMessage(error){const code=error&&error.message;return code==="invalid_json"?"Arquivo JSON inválido.":code==="invalid_schema"?"Formato de diagrama não reconhecido.":code==="invalid_tuning"?"Afinação do arquivo não é suportada.":code==="invalid_start"?"Casa inicial do arquivo é inválida.":code==="invalid_marker"?"Marcadores do arquivo são inválidos.":code==="invalid_connection"?"Ligações do arquivo são inválidas.":code==="invalid_size"?"Arquivo grande demais.":"Não foi possível importar o diagrama."}
-function applyImportedDiagram(payload,message="Diagrama importado."){editor.linkFrom=null;editor.selectedMarkerId=null;editor.activeCustomLabel="";labelDraftFor=null;editor.diagramTitleDraft=null;const imported=cloneContent(payload.content);commitContent(content=>{content.tuningPresetId=imported.tuningPresetId;content.diagramTitle=imported.diagramTitle;content.markers=imported.markers;content.connections=imported.connections},message,null);let max=0;imported.markers.forEach(marker=>{const match=/^marker-(\d+)$/.exec(marker.id);if(match)max=Math.max(max,Number(match[1]))});markerSequence=max;setStartFret(payload.startFret,"silent")}
+function applyImportedDiagram(payload,message="Diagrama importado."){editor.linkFrom=null;editor.selectedMarkerId=null;editor.activeCustomLabel="";labelDraftFor=null;editor.diagramTitleDraft=null;const imported=cloneContent(payload.content);commitContent(content=>{delete content.root;delete content.connected;Object.assign(content,imported)},message,null);let max=0;imported.markers.forEach(marker=>{const match=/^marker-(\d+)$/.exec(marker.id);if(match)max=Math.max(max,Number(match[1]))});markerSequence=max;setStartFret(payload.startFret,"silent")}
 const examples=document.querySelector("#examples"),studies=[];
+let group;
+function category(label){
+  group=document.createElement("optgroup");
+  group.label=label;
+  examples.append(group)
+}
+function titleInKey(study,root){
+  const {diagramTitle,root:base}=study.content;
+  return normalizeDiagramTitle(diagramTitle.replace(keyNames[base],keyNames[root]))
+}
 // Frets run from the lowest included string to the high E.
 function study(title,rows,root=0,degrees){
   const markers=[];
@@ -553,28 +707,67 @@ function study(title,rows,root=0,degrees){
       color:degrees?(tonic?"--color-marker-green":"--color-marker-pink"):null,
       customLabel:degrees?.[markers.length]??""})
   }));
-  examples.add(new Option(title));
+  group.append(new Option(title));
   studies.push({
     startFret:Math.min(...markers.map(m=>m.fret)),
-    content:{diagramTitle:title,tuningPresetId:"standard",markers,connections:[]}
+    content:{root,diagramTitle:title,tuningPresetId:"standard",markers,connections:[]}
   })
 }
-[
+category("Pentatônicas CAGED");
+const shapes=[
  [[0,3],[0,3],[0,2],[0,2],[1,3],[0,3]],
  [[3,5],[3,5],[2,5],[2,5],[3,5],[3,5]],
  [[5,8],[5,7],[5,7],[5,7],[5,8],[5,8]],
  [[8,10],[7,10],[7,10],[7,9],[8,10],[8,10]],
  [[10,12],[10,12],[10,12],[9,12],[10,13],[10,12]]
-].forEach((rows,i)=>study("CAGED · Forma "+"CAGED"[i]+" · Pentatônica Dó maior",rows));
+];
+shapes.forEach((rows,i)=>study("CAGED · Forma "+"CAGED"[i]+" · Pentatônica Dó maior",rows));
+category("Tríades e inversões");
 for(const minor of [0,1]){
   const name=minor?"Dó menor":"Dó maior";
   study(name+" · Tríade fundamental",[[5],[5-minor],[3]]);
   study(name+" · 1ª inversão",[[9-minor],[8],[8]]);
   study(name+" · 2ª inversão",[[12],[13],[12-minor]])
 }
+category("Escalas");
 study("Escala de Dó maior",[[7,8,10],[7,8,10],[7,9,10],[7,9,10],[8,10],[7,8,10]]);
 study("Blues de Lá menor",[[5,8],[5,6,7],[5,7],[5,7,8],[4,5,8],[5,8]],9);
+category("Intervalos");
 study("Intervalos · Tônica na 1ª corda",[[8],[6,8,10],[6,8,10]],0,["3m","4","5","6","7m","1","2"]);
+category("Braço completo");
+study("CAGED · Cinco formas conectadas",shapes[0].map((_,i)=>
+  [...new Set(shapes.flatMap(shape=>shape[i]))].sort((a,b)=>a-b)
+));
+studies.at(-1).content.connected=true;
+const shapeColors=["#6041d9","#176989","#167456","#9b4719","#88398e"];
+Array.from("CAGED").forEach((letter,i)=>{
+  const button=document.createElement("button");
+  button.className="button";
+  button.textContent=letter;
+  button.style.setProperty("--shape-color",shapeColors[i]);
+  button.setAttribute("aria-label","Forma "+letter);
+  button.addEventListener("click",()=>{
+    setStartFret(history.present.root,"silent");
+    const band=refs.svg.querySelector(`[data-shape="${letter}"]`);
+    const rail=cv.parentElement,box=band.getBoundingClientRect();
+    rail.scrollLeft+=box.left+box.width/2-rail.getBoundingClientRect().left-rail.clientWidth/2;
+    rail.scrollIntoView({block:"nearest"})
+  });
+  document.querySelector("#shapes").append(button)
+});
+function drawShapes(root,geo){
+  const base=history.present.root;
+  shapes.forEach((rows,i)=>{
+    const frets=rows.flat().map(f=>f+base).filter(fretInWindow);
+    if(!frets.length)return;
+    const x=positionX(geo,Math.min(...frets))-26;
+    const width=positionX(geo,Math.max(...frets))+26-x;
+    const y=620+i%2*48,letter="CAGED"[i];
+    const layer=append(root,"g",{"data-shape":letter});
+    append(layer,"rect",{x,y,width,height:40,rx:9,fill:shapeColors[i]});
+    append(layer,"text",{x:x+width/2,y:y+28,fill:"white","font-size":23,"text-anchor":"middle","font-weight":700,"font-family":"sans-serif"},letter)
+  })
+}
 examples.addEventListener("change",()=>{
   const study=studies[examples.selectedIndex-1];
   const hint=study.content.markers[0].customLabel?"Tônica em verde.":"Tônicas preenchidas.";

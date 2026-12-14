@@ -19,6 +19,26 @@ backend ou serviço externo.
 - Grade semântica operável por teclado e compatível com tecnologias assistivas.
 - Nenhuma requisição de rede durante o uso.
 
+## Modo de estudo
+
+Escolha **Exemplos** para explorar 15 estudos em cinco categorias. Para comparar as formas,
+abra **Braço completo → CAGED · Cinco formas conectadas**. O diagrama reúne 36 posições da
+pentatônica de Dó maior. Cada faixa indica a extensão de uma forma. Em telas estreitas,
+arraste o braço ou use os botões C, A, G, E e D para centralizar uma região.
+
+- **Tom** transpõe a forma a partir da tônica atual. O editor escolhe o menor deslocamento
+  que mantém todas as notas entre as casas 0 e 24. Se a forma não couber, o diagrama
+  permanece como estava. Cada exemplo abre na sua tonalidade de referência.
+- **Automático** mostra rótulos personalizados e usa as notas nas demais posições.
+  **Notas** mostra as notas da afinação e **Intervalos** mostra os graus relativos ao tom.
+  Volte a **Automático** para rever seus rótulos. O guia também acompanha a exibição escolhida.
+- **Tela cheia** amplia a prancha e mantém os controles de estudo. Use o mesmo botão ou
+  `Esc` para sair. Quando o navegador não permite tela cheia, a prancha ocupa a janela da aba.
+
+SVG e PNG usam a exibição atual. O JSON preserva o diagrama e seus rótulos originais.
+Os campos opcionais `root` (0 para Dó até 11 para Si) e `connected` (visão CAGED) mantêm
+o contexto do estudo. Arquivos anteriores abrem com referência em Dó e janela convencional.
+
 ## Estudos no menu Exemplos
 
 Escolha um estudo para abrir um diagrama editável em afinação padrão. Nos estudos com nomes
@@ -83,7 +103,7 @@ arquivo gerado.
 | `Home` / `End` | Ir ao primeiro ou último alvo da corda |
 | `Enter` / `Space` | Criar ou selecionar marcador |
 | `Delete` / `Backspace` | Remover o marcador selecionado |
-| `Esc` | Desmarcar sem limpar o diagrama |
+| `Esc` | Sair da tela cheia ou desmarcar sem limpar o diagrama |
 | `Ctrl/Cmd + Z` | Desfazer |
 | `Ctrl/Cmd + Shift + Z` | Refazer |
 
@@ -116,7 +136,7 @@ Mais detalhes estão na
 - A região `aria-live` anuncia criação, edição, remoção, histórico e erros.
 - O som complementa o feedback visual e pode ser mutado; nenhuma ação depende apenas do áudio.
 - Controles touch têm alvo mínimo de 44 × 44 px, inclusive em tablets com ponteiro coarse.
-- O layout compacto mostra seis casas; a partir de 768 px, doze casas ficam disponíveis.
+- O layout compacto mostra seis casas e o amplo mostra doze. O estudo CAGED conectado usa 14 casas em ambos.
 - `prefers-reduced-motion` remove transições não essenciais.
 
 ## Segurança e privacidade
@@ -131,7 +151,7 @@ Mais detalhes estão na
 
 Na versão atual:
 
-- `index.html` possui no máximo 77.824 bytes ([ADR 007](adr/007-budget-bytes-note-audio.md)).
+- `index.html` possui no máximo 98.304 bytes ([ADR 008](adr/008-budget-estudos.md)).
 - O renderer mediu p95 inferior a 1 ms em 100 atualizações, após 10 aquecimentos, no ambiente de
   desenvolvimento.
 - Foco sobre a prancha tem contraste de 5,12:1.
@@ -200,6 +220,7 @@ npm run test:ui           # modo interativo
 | `tests/diagram-title.spec.js` | AC-38 |
 | `tests/connections.spec.js` | AC-39, AC-40, AC-41 |
 | `tests/transpose-shape.spec.js` | AC-T1…AC-T9 |
+| `tests/study-mode.spec.js` | Exibição, tonalidade, histórico, CAGED e tela cheia |
 
 Permanecem fora do alcance automatizado: AC-14 (foco visual), AC-17 (contraste medido), AC-31
 (auditoria estática de cores literais), AC-35 (p95 na máquina de desenvolvimento) e a parte de
