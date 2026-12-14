@@ -144,9 +144,9 @@ button{color:inherit}
 .status{margin:var(--space-lg) 2px 0;min-height:22px;color:var(--color-success);font-size:var(--text-body)}
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 h1{font-size:26px;letter-spacing:-.055em;margin:0}
-.brand span{border-left:1px solid #cccadd;padding-left:14px;color:#615f77}
+.brand span{border-left:1px solid var(--color-border);padding-left:14px;color:var(--color-text-muted)}
 #examples{width:135px;margin-left:auto;font-weight:600}
-@media(max-width:520px){.masthead{flex-wrap:wrap}.export-menu{margin-left:auto}#examples{order:1;width:100%}}
+@media(max-width:520px){.masthead{flex-wrap:wrap}#theme{margin-left:auto}#examples{order:1;width:100%}}
 #export-menu-toggle{background:#6041d9;color:white;padding-inline:19px}
 .command-bar,.panel{box-shadow:0 3px 9px #28205206}
 #start-fret{text-align:center;appearance:textfield}
@@ -160,9 +160,9 @@ h1{font-size:26px;letter-spacing:-.055em;margin:0}
 .artboard-panel:has(input:checked) .grid-cell span,.grid-cell:hover span{background:#eeeaff;color:#483399;display:inline-grid;place-items:center;border-radius:50%;width:24px;height:24px;font:bold 11px sans-serif}
 .strip{display:flex;gap:24px;border-top:1px solid var(--color-border);padding:20px;font-size:13px}
 .range{flex:1;container-type:inline-size}
-.window-tick:hover{outline:2px solid #35266d}
+.window-tick:hover{outline:2px solid var(--color-focus)}
 @container(min-width:465px){.window-tick:after{content:attr(data-fret);font-size:11px;font-weight:600}}
-@container(max-width:464px){.window-tick:nth-child(4n+1):after{content:attr(data-fret);position:absolute;transform:translate(-50%,20px);font-size:11px;color:#615f77}.window-map{margin-bottom:16px}}
+@container(max-width:464px){.window-tick:nth-child(4n+1):after{content:attr(data-fret);position:absolute;transform:translate(-50%,20px);font-size:11px;color:var(--color-text-muted)}.window-map{margin-bottom:16px}}
 .transpose-cluster{margin-top:5px}
 .selection-card{background:#f3f1ff;border-radius:12px;padding:10px}
 .selection-name{font-size:13px}
@@ -186,12 +186,12 @@ h1{font-size:26px;letter-spacing:-.055em;margin:0}
 @media screen{
   .connected .artboard-pad{container-type:inline-size}
   @container(max-width:869px){
-    .connected .board-scroll:before{content:attr(data-title);display:grid;align-items:center;position:sticky;left:0;z-index:3;background:white;height:56px;margin-bottom:-56px;padding-inline:8px;font:700 14px/1.25 ui-monospace,monospace;overflow-wrap:anywhere}
+    .connected .board-scroll:before{content:attr(data-title);display:grid;align-items:center;position:sticky;left:0;z-index:3;background:var(--color-panel-bg);height:56px;margin-bottom:-56px;padding-inline:8px;font:700 14px/1.25 ui-monospace,monospace;overflow-wrap:anywhere}
     .connected #shapes{display:flex;gap:6px;margin:0 auto 10px;max-width:440px}
     #shapes button{flex:1;border-bottom:3px solid var(--shape-color);color:var(--shape-color)}
   }
   .study-bar{flex-wrap:wrap;gap:8px}
-  .key{display:flex;align-items:center;gap:8px;color:#615f77;font-weight:600;margin-left:auto}
+  .key{display:flex;align-items:center;gap:8px;color:var(--color-text-muted);font-weight:600;margin-left:auto}
   .study-bar select{width:auto;font-size:13px;padding-inline:8px}
   .guide{margin-inline:6px}
   .connected .board-scroll{overflow-x:auto}
@@ -217,6 +217,61 @@ h1{font-size:26px;letter-spacing:-.055em;margin:0}
   #notation{grid-area:2/2/3/4;width:100%}
   .guide{font-size:12px;margin:0}
 }
+#theme svg>g,.dark #theme svg>path{display:none}
+.dark #theme svg>g{display:inline}
+@media(max-width:360px){
+  .masthead{gap:5px}
+  .masthead #export-menu-toggle{padding-inline:8px}
+  .brand h1{font-size:18px}
+}
+@media screen{
+  :root.dark{
+    color-scheme:dark;
+    --color-app-bg:#10101b;
+    --color-panel-bg:#1b1b2b;
+    --color-panel-raised:#252539;
+    --color-text-primary:#f4f3ff;
+    --color-text-muted:#c2c0da;
+    --color-text-inverse:#151425;
+    --color-focus:#c1afff;
+    --color-focus-artboard:#76d6ff;
+    --color-destructive:#ff99a7;
+    --color-border:#42425d;
+    --color-disabled:#908faa;
+    --color-success:#84e3bf;
+    --color-error:#ff9eac;
+    --accent:#b9aaff;
+    --tint:#343051;
+    --grid-rule:#797991
+  }
+  .dark .window-tick:not([aria-pressed=true]){background:var(--color-border)}
+  .dark .selection-card,.dark .style-group [aria-pressed=true]{background:var(--tint)}
+  .dark .style-group [aria-pressed=true]{color:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .dark #theme{color:#ffda87}
+  .dark .guide input:checked{background:#8969ff}
+  .dark .mode-button[aria-pressed=true],.dark #export-menu-toggle,.dark .window-tick[aria-pressed=true]{background:#6747de}
+  .dark .window-tick[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent)}
+  .dark #shapes button{color:color-mix(in srgb,var(--shape-color) 45%,white)}
+  .dark .grid-cell[aria-selected=true]{border-color:var(--accent)}
+  .dark #fretboard-grid .grid-cell span{background:#413860;color:#f4edff}
+  .dark .board-canvas{background:var(--color-panel-bg)}
+  .dark .control::placeholder{color:#aaa7c2}
+  .dark .note-badge[data-type=filled]{background:color-mix(in srgb,var(--preview-color) 52%,white);color:var(--color-app-bg);border-color:var(--tint)}
+  .dark .note-badge[data-type=outline]{background:var(--color-panel-bg);color:color-mix(in srgb,var(--preview-color) 55%,white);border-color:currentColor}
+  /* Screen paint only. SVG attributes remain the print and export palette. */
+  .dark #fretboard-svg>rect{fill:var(--color-panel-bg)}
+  .dark #fretboard-svg>rect[stroke]{stroke:var(--grid-rule)}
+  .dark #fretboard-svg>rect.nut{fill:#383454}
+  .dark #fretboard-svg>text,.dark #fretboard-svg>circle{fill:var(--color-text-primary)}
+  .dark #fretboard-svg>line{stroke:#aaa9c2}
+  .dark [data-diagram-layer=markers] line{stroke:var(--color-text-primary)}
+  .dark [data-diagram-layer=connections] line{stroke:color-mix(in srgb,currentColor 65%,white)}
+  .dark [data-diagram-layer=markers] circle{fill:color-mix(in srgb,currentColor 52%,white);stroke:var(--color-panel-bg)}
+  .dark [data-diagram-layer=markers] text{fill:var(--color-app-bg)}
+  .dark [data-diagram-layer=markers] circle.outline{fill:var(--color-panel-bg);stroke:color-mix(in srgb,currentColor 52%,white)}
+  .dark [data-diagram-layer=markers] circle.outline+text{fill:color-mix(in srgb,currentColor 52%,white)}
+  .dark [data-editor-layer] circle{stroke:var(--color-focus-artboard)}
+}
 @media print{
   @page{size:A4 landscape;margin:10mm}
   .strip,.skip-link,.masthead,.command-bar,.inspector,.board-caption,.status,.panel-header,.hit-grid,.mobile-quick{display:none!important}
@@ -228,6 +283,27 @@ h1{font-size:26px;letter-spacing:-.055em;margin:0}
   #fretboard-svg{position:static;width:100%;height:auto;max-height:100vh}
 }
 </style>
+<script>
+const themeKey="fretboard.theme";
+const systemDark=matchMedia("(prefers-color-scheme: dark)");
+let manualTheme;
+try{
+  const saved=localStorage.getItem(themeKey);
+  if(saved==="dark"||saved==="light")manualTheme=saved
+}catch{
+  manualTheme=null
+}
+function syncTheme(){
+  const dark=manualTheme?manualTheme==="dark":systemDark.matches;
+  document.documentElement.classList.toggle("dark",dark);
+  const button=document.querySelector("#theme");
+  if(button){
+    button.setAttribute("aria-pressed",String(dark));
+    button.title=dark?"Usar tema claro":"Usar tema escuro"
+  }
+}
+syncTheme();
+</script>
 </head>
 <body>
 <a class="skip-link" href="#fretboard-grid">Ir para o braço</a>
@@ -235,6 +311,12 @@ h1{font-size:26px;letter-spacing:-.055em;margin:0}
   <header class="masthead">
     <div class="brand"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6041d9"/><path stroke="white" stroke-width="3" stroke-linecap="round" d="M8 18v5m6-10v14m6-20v26m6-21v14m6-10v5"/></svg><h1>Fretboard</h1><span>Editor de braço</span></div>
     <select id="examples" class="control" aria-label="Exemplos"><option disabled selected>Exemplos</option></select>
+    <button id="theme" class="button icon" type="button" aria-label="Modo escuro" aria-pressed="false">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+        <g><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+      </svg>
+    </button>
       <div class="export-menu">
         <button class="button" id="export-menu-toggle" type="button" aria-expanded="false" aria-haspopup="menu">Diagrama <span aria-hidden="true">▾</span></button>
         <div class="export-popover" id="export-popover" role="menu" hidden>
@@ -570,7 +652,7 @@ function endPan(e){if(!pan||pan.id!==e.pointerId)return;const moved=pan.a,from=p
 function palette(){const styles=getComputedStyle(document.documentElement);return {artboard:styles.getPropertyValue("--color-artboard-bg").trim(),rule:styles.getPropertyValue("--color-artboard-rule").trim(),ink:styles.getPropertyValue("--color-diagram-ink").trim(),string:styles.getPropertyValue("--color-string").trim(),selection:styles.getPropertyValue("--color-selection").trim(),focus:styles.getPropertyValue("--color-focus-artboard").trim(),white:styles.getPropertyValue("--color-white").trim()}}
 function cssTokenColor(token){return getComputedStyle(document.documentElement).getPropertyValue(token).trim()}
 function resolveMarkerColor(marker,colors){const raw=marker.color;if(!raw)return colors.selection;if(raw.startsWith("--"))return cssTokenColor(raw);return raw}
-function drawConnections(layer,geo,colors){const scale=editor.visibleFrets===6?2:GEOMETRY.height>440?1.4:1;history.present.connections.forEach(link=>{const ma=markerById(link.a);const mb=markerById(link.b);if(!ma||!mb)return;const x1=positionX(geo,ma.fret);const x2=positionX(geo,mb.fret);if(x1===null||x2===null)return;append(layer,"line",{x1,y1:geo.stringY(ma.stringIndex),x2,y2:geo.stringY(mb.stringIndex),stroke:resolveMarkerColor(link,colors),"stroke-width":4*scale,"stroke-linecap":"round"})})}
+function drawConnections(layer,geo,colors){const scale=editor.visibleFrets===6?2:GEOMETRY.height>440?1.4:1;history.present.connections.forEach(link=>{const ma=markerById(link.a);const mb=markerById(link.b);if(!ma||!mb)return;const x1=positionX(geo,ma.fret);const x2=positionX(geo,mb.fret);if(x1===null||x2===null)return;const color=resolveMarkerColor(link,colors);append(layer,"line",{x1,y1:geo.stringY(ma.stringIndex),x2,y2:geo.stringY(mb.stringIndex),color,stroke:color,"stroke-width":4*scale,"stroke-linecap":"round"})})}
 function markerColorLuminance(hex){const normalized=hex.replace("#","");const value=Number.parseInt(normalized,16);if(Number.isNaN(value))return 0;const channels=[(value>>16)&255,(value>>8)&255,value&255].map(channel=>{const unit=channel/255;return unit<=0.03928?unit/12.92:Math.pow((unit+0.055)/1.055,2.4)});return 0.2126*channels[0]+0.7152*channels[1]+0.0722*channels[2]}
 function markerLabelFill(markerColor,markerType,colors){if(markerType==="outline")return markerColor;return markerColorLuminance(markerColor)>0.55?colors.ink:colors.white}
 function svgNode(tag,attributes={},text=""){const node=document.createElementNS(SVG_NS,tag);Object.entries(attributes).forEach(([name,value])=>node.setAttribute(name,String(value)));if(text)node.textContent=text;return node}
@@ -587,7 +669,7 @@ function renderSvg(){
   append(root,"text",{x:GEOMETRY.left,y:GEOMETRY.height>440?58:29,fill:colors.ink,"font-size":18*fontScale,"font-family":"ui-monospace, monospace","font-weight":700,"letter-spacing":2,"data-fit":titleBudget},title);
   append(root,"line",{x1:GEOMETRY.left,y1:GEOMETRY.height>440?80:39,x2:GEOMETRY.width-GEOMETRY.right,y2:GEOMETRY.height>440?80:39,stroke:colors.rule,"stroke-width":1});
   if(geo.nut){
-    append(root,"rect",{x:geo.nutX,y:GEOMETRY.top-24,width:geo.nutWidth,height:GEOMETRY.bottom-GEOMETRY.top+48,fill:"#e4e1f4"});
+    append(root,"rect",{x:geo.nutX,y:GEOMETRY.top-24,width:geo.nutWidth,height:GEOMETRY.bottom-GEOMETRY.top+48,class:"nut",fill:"#e4e1f4"});
     append(root,"text",{x:geo.nutX+geo.nutWidth/2,y:GEOMETRY.height>440?132:56,fill:colors.ink,"font-size":12*fontScale,"font-family":"ui-monospace, monospace","text-anchor":"middle"},"NUT")
   }else append(root,"text",{x:GEOMETRY.width-GEOMETRY.right,y:GEOMETRY.height>440?58:29,fill:colors.ink,"font-size":16*fontScale,"font-family":"ui-monospace, monospace","font-weight":700,"letter-spacing":1,"text-anchor":"end"},`${editor.startFret}ª POSIÇÃO`);
   geo.frets.forEach((fret,index)=>{
@@ -614,7 +696,7 @@ function renderSvg(){
   refs.svg.replaceChildren(root);fitMarkerLabels()
 }
 
-function drawMarker(layer,marker,x,y,colors){const scale=editor.visibleFrets===6?2:GEOMETRY.height>440?1.4:1;const radius=18*scale;if(marker.type==="muted"){append(layer,"line",{x1:x-radius*.7,y1:y-radius*.7,x2:x+radius*.7,y2:y+radius*.7,stroke:colors.ink,"stroke-width":4*scale,"stroke-linecap":"round"});append(layer,"line",{x1:x+radius*.7,y1:y-radius*.7,x2:x-radius*.7,y2:y+radius*.7,stroke:colors.ink,"stroke-width":4*scale,"stroke-linecap":"round"});return}const markerColor=resolveMarkerColor(marker,colors);const fill=marker.type==="outline"?colors.artboard:markerColor;const stroke=marker.type==="outline"?markerColor:colors.white;const textFill=markerLabelFill(markerColor,marker.type,colors);append(layer,"circle",{cx:x,cy:y,r:radius,fill,stroke,"stroke-width":3*scale});const label=displayLabel(marker);const fontSize=11*scale*(GEOMETRY.height>440?1.35:1)*Math.min(1,3.2/label.length);append(layer,"text",{x,y:y+.5,fill:textFill,"font-size":fontSize,"font-family":"ui-monospace, monospace","font-weight":800,"text-anchor":"middle","dominant-baseline":"middle","data-fit":radius*1.7},label)}
+function drawMarker(layer,marker,x,y,colors){const scale=editor.visibleFrets===6?2:GEOMETRY.height>440?1.4:1;const radius=18*scale;if(marker.type==="muted"){append(layer,"line",{x1:x-radius*.7,y1:y-radius*.7,x2:x+radius*.7,y2:y+radius*.7,stroke:colors.ink,"stroke-width":4*scale,"stroke-linecap":"round"});append(layer,"line",{x1:x+radius*.7,y1:y-radius*.7,x2:x-radius*.7,y2:y+radius*.7,stroke:colors.ink,"stroke-width":4*scale,"stroke-linecap":"round"});return}const markerColor=resolveMarkerColor(marker,colors);const fill=marker.type==="outline"?colors.artboard:markerColor;const stroke=marker.type==="outline"?markerColor:colors.white;const textFill=markerLabelFill(markerColor,marker.type,colors);append(layer,"circle",{cx:x,cy:y,r:radius,class:marker.type,color:markerColor,fill,stroke,"stroke-width":3*scale});const label=displayLabel(marker);const fontSize=11*scale*(GEOMETRY.height>440?1.35:1)*Math.min(1,3.2/label.length);append(layer,"text",{x,y:y+.5,color:markerColor,fill:textFill,"font-size":fontSize,"font-family":"ui-monospace, monospace","font-weight":800,"text-anchor":"middle","dominant-baseline":"middle","data-fit":radius*1.7},label)}
 function fitMarkerLabels(){refs.svg.querySelectorAll("[data-fit]").forEach(node=>{const budget=Number(node.getAttribute("data-fit"));if(node.getComputedTextLength()>budget){node.setAttribute("textLength",budget);node.setAttribute("lengthAdjust","spacingAndGlyphs")}})}
 
 function renderGrid(){
@@ -785,6 +867,17 @@ function downloadPng(){let sourceUrl="";try{sourceUrl=URL.createObjectURL(new Bl
 function initExportMenu(){const p=refs.exportPopover,t=refs.exportMenuToggle;const close=()=>{p.hidden=true;t.setAttribute("aria-expanded","false")};t.addEventListener("click",()=>p.hidden?(p.hidden=false,t.setAttribute("aria-expanded","true"),p.querySelector("[role=menuitem]")?.focus()):close());document.addEventListener("click",e=>{if(p.hidden||p.contains(e.target)||t.contains(e.target))return;close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!p.hidden){close();t.focus()}});p.addEventListener("keydown",e=>{const items=[...p.querySelectorAll("[role=menuitem]")],i=items.indexOf(document.activeElement);if(e.key==="ArrowDown"){e.preventDefault();items[(i+1)%items.length]?.focus()}else if(e.key==="ArrowUp"){e.preventDefault();items[(i-1+items.length)%items.length]?.focus()}else if((e.key===" "||e.key==="Enter")&&document.activeElement?.getAttribute("role")==="menuitem"){e.preventDefault();document.activeElement?.click()}})}
 refs.exportJson.addEventListener("click",()=>{refs.exportPopover.hidden=true;refs.exportMenuToggle.setAttribute("aria-expanded","false");downloadJson()});refs.importJson.addEventListener("click",()=>{refs.exportPopover.hidden=true;refs.exportMenuToggle.setAttribute("aria-expanded","false");refs.importJsonInput.click()});refs.importJsonInput.addEventListener("change",e=>{const file=e.target.files?.[0];if(file)importDiagramFromFile(file)});refs.exportSvg.addEventListener("click",()=>{refs.exportPopover.hidden=true;refs.exportMenuToggle.setAttribute("aria-expanded","false");downloadSvg()});refs.exportPng.addEventListener("click",()=>{refs.exportPopover.hidden=true;refs.exportMenuToggle.setAttribute("aria-expanded","false");downloadPng()});
 function benchmarkRender(){const samples=[];for(let index=0;index<110;index+=1){const start=performance.now();render();if(index>=10)samples.push(performance.now()-start)}samples.sort((a,b)=>a-b);return samples[Math.ceil(samples.length*.95)-1]}
+syncTheme();
+systemDark.addEventListener("change",syncTheme);
+document.querySelector("#theme").addEventListener("click",()=>{
+  manualTheme=document.documentElement.classList.contains("dark")?"light":"dark";
+  syncTheme();
+  try{
+    localStorage.setItem(themeKey,manualTheme)
+  }catch{
+    announce("Tema alterado apenas nesta aba. O armazenamento está indisponível.")
+  }
+});
 initColorGroup();
 initExportMenu();
 refs.colorGroup.addEventListener("keydown",handleColorKey);

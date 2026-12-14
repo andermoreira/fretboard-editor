@@ -11,7 +11,7 @@ Short orientation for coding agents working on this repository.
 ## Non-goals
 
 - No network requests at runtime (CSP blocks external connections).
-- No persistence (no `localStorage`, cookies, accounts, analytics, or backend).
+- Only explicit theme preferences may persist in `localStorage` (ADR 009). No saved diagrams, cookies, accounts, analytics, or backend.
 - No multi-file app split or framework migration unless an ADR explicitly changes that.
 
 ## Hard budget

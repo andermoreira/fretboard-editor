@@ -19,6 +19,14 @@ backend ou serviço externo.
 - Grade semântica operável por teclado e compatível com tecnologias assistivas.
 - Nenhuma requisição de rede durante o uso.
 
+## Tema claro e escuro
+
+Use o botão de lua ou sol no cabeçalho. O editor acompanha o tema do sistema até a primeira
+escolha manual. A preferência vale para as próximas visitas neste navegador. Se o armazenamento
+estiver bloqueado, a escolha dura até recarregar a página.
+
+O tema muda a interface e o braço na tela. Impressão, SVG e PNG mantêm o fundo claro.
+
 ## Modo de estudo
 
 Escolha **Exemplos** para explorar 15 estudos em cinco categorias. Para comparar as formas,
@@ -141,8 +149,9 @@ Mais detalhes estão na
 
 ## Segurança e privacidade
 
-- Todo o estado permanece na memória da aba e é descartado ao recarregar a página.
-- Não há login, armazenamento persistente, analytics ou telemetria.
+- Apenas a escolha de tema fica em `localStorage`, na chave `fretboard.theme` ([ADR 009](adr/009-tema-local.md)).
+- O diagrama e o histórico ficam na memória da aba. Para guardar o trabalho, baixe o JSON.
+- Não há login, cookies, analytics ou telemetria.
 - A Content Security Policy bloqueia conexões externas em runtime.
 - Rótulos são normalizados e inseridos com `textContent`, sem interpretação como markup.
 - Exportações usam Blob URLs temporárias, revogadas após o uso.
@@ -220,6 +229,7 @@ npm run test:ui           # modo interativo
 | `tests/diagram-title.spec.js` | AC-38 |
 | `tests/connections.spec.js` | AC-39, AC-40, AC-41 |
 | `tests/transpose-shape.spec.js` | AC-T1…AC-T9 |
+| `tests/theme.spec.js` | Tema do sistema, preferência local, privacidade, impressão e exportação |
 | `tests/study-mode.spec.js` | Exibição, tonalidade, histórico, CAGED e tela cheia |
 
 Permanecem fora do alcance automatizado: AC-14 (foco visual), AC-17 (contraste medido), AC-31
